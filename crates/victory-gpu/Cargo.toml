@@ -18,6 +18,7 @@ tempfile.workspace = true
 victory-formats.workspace = true
 victory-pipeline.workspace = true
 victory-shader = { workspace = true, features = ["host"] }
+victory-i18n.workspace = true
 
 [build-dependencies]
 blake3.workspace = true

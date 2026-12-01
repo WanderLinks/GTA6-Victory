@@ -32,4 +32,54 @@ fn main() {
             println!("cargo:rustc-link-arg-bins={}", def.display());
         }
     }
+    ship_locales();
+}
+
+/// Copies the repository's `locales/` folder next to the built executable so
+/// the runtime's "locales beside the executable" search finds the translations
+/// without any environment variable.
+///
+/// Path layout in a standard build:
+/// * `CARGO_MANIFEST_DIR` is `apps/victory`, so two `..` reach the repo root,
+///   where the source `locales/` lives;
+/// * `OUT_DIR` is `<profile>/build/<pkg>/out`, so three `..` reach the profile
+///   directory that holds `victory.exe`, beside which the folder is placed.
+///
+/// Locales are optional: if the copy cannot be made, a warning is emitted and
+/// the build still succeeds, with the runtime falling back to English.
+fn ship_locales() {
+    let manifest_dir = std::path::PathBuf::from(
+        std::env::var("CARGO_MANIFEST_DIR").expect("cargo sets CARGO_MANIFEST_DIR"),
+    );
+    let source = manifest_dir.join("..").join("..").join("locales");
+
+    // Re-run the copy whenever a locale file is added, removed or changed.
+    println!("cargo:rerun-if-changed={}", source.display());
+
+    let out_dir = std::path::PathBuf::from(std::env::var("OUT_DIR").expect("cargo sets OUT_DIR"));
+    let target = out_dir.join("..").join("..").join("..").join("locales");
+
+    // Copy without removing the destination: the same folder is a documented
+    // place for user-provided external `.toml` catalogs, so wiping it would
+    // delete those files on every rebuild. `copy_dir` overwrites the bundled
+    // files and leaves unrelated user additions untouched.
+    if let Err(err) = copy_dir(&source, &target) {
+        println!("cargo:warning=could not ship locales next to the executable: {err}");
+    }
+}
+
+/// Recursively copies a directory, creating the destination as needed.
+fn copy_dir(source: &std::path::Path, target: &std::path::Path) -> std::io::Result<()> {
+    std::fs::create_dir_all(target)?;
+    for entry in std::fs::read_dir(source)? {
+        let entry = entry?;
+        let from = entry.path();
+        let to = target.join(entry.file_name());
+        if from.is_dir() {
+            copy_dir(&from, &to)?;
+        } else {
+            std::fs::copy(&from, &to)?;
+        }
+    }
+    Ok(())
 }

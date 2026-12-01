@@ -18,6 +18,62 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindow
 use super::font::{Canvas, bpp, glyph, theme};
 use super::{Host, HostList, transition};
 
+// The English constants below stay the single source of truth and the menu's
+// logic is unchanged. At the point text is shown we look up a stable,
+// version-independent key anchored to the setting's `var` (not the English
+// wording). A missing key falls back to the English string, so an option added
+// in any future build still renders, and the lookup is a single cheap hash read
+// only while the menu is open.
+
+/// Translates `key`, falling back to the English `en` when no entry exists.
+fn mt(key: &str, en: &str) -> String {
+    victory_i18n::t_or(key, en)
+}
+
+/// Stable key for an item's label, anchored to its `var`.
+fn label_key(var: &str) -> String {
+    format!("menu.item.{var}.label")
+}
+
+/// Stable key for an item's shown value. The internal value is the stable
+/// anchor; an empty internal value is spelled `empty`.
+fn value_key(var: &str, internal: &str) -> String {
+    let anchor = if internal.is_empty() { "empty" } else { internal };
+    format!("menu.item.{var}.value.{anchor}")
+}
+
+/// Stable key for an action's label, anchored to its action index.
+fn action_key(index: usize) -> String {
+    format!("menu.action.{index}.label")
+}
+
+/// Translates a three-line English description block. Each line is looked up
+/// at `{base}.0/1/2`; an empty line stays empty so its vertical spacing is kept.
+fn about_block(base: &str, en: [&str; 3]) -> [String; 3] {
+    let line = |i: usize| {
+        if en[i].is_empty() {
+            String::new()
+        } else {
+            mt(&format!("{base}.{i}"), en[i])
+        }
+    };
+    [line(0), line(1), line(2)]
+}
+
+/// Renders a status note for display. The three confirmation sentinels are
+/// kept in English inside the note (the double-Enter logic compares against
+/// them) and translated only here; every other note is already translated at
+/// the point it is produced, so it is returned unchanged.
+fn display_note(note: &str) -> String {
+    match note {
+        CONFIRM_PRELOAD => mt("menu.confirm.preload", CONFIRM_PRELOAD),
+        CONFIRM_CLEAR => mt("menu.confirm.clear", CONFIRM_CLEAR),
+        CONFIRM_IMPORT => mt("menu.confirm.import", CONFIRM_IMPORT),
+        other => other.to_owned(),
+    }
+}
+
+
 const ROWS: usize = 20;
 const COLUMNS: u32 = 60;
 const PRELOAD: usize = 0;
@@ -101,6 +157,10 @@ const ABOUT_S_RES: [&str; 3] = [
 ];
 const REPO: &str = "GITHUB.COM/TRUSTNO1-CODER/VICTORY-NVIDIA";
 const ADAPTER: &str = "VICTORY_ADAPTER";
+/// The menu's own language choice (`VICTORY_UI_LANGUAGE`): `"auto"` or a locale
+/// code such as `"zh-CN"`. Unlike the other settings it is applied at once by
+/// swapping the active localizer, not read at the next start.
+const UI_LANGUAGE: &str = "VICTORY_UI_LANGUAGE";
 const BINDS: &str = "VICTORY_MENU_KEY_BINDINGS";
 const BINDS_TITLE: &str = "KEY BINDINGS";
 const BINDS_HELP: &str = "UP/DOWN PICK   ENTER, THEN A KEY OR MOUSE BUTTON";
@@ -129,7 +189,13 @@ struct Item {
 
 impl Item {
     fn values(&self) -> &'static [(&'static str, &'static str)] {
-        if self.var == ADAPTER { adapters() } else { self.values }
+        if self.var == ADAPTER {
+            adapters()
+        } else if self.var == UI_LANGUAGE {
+            language_choices()
+        } else {
+            self.values
+        }
     }
 }
 
@@ -162,6 +228,23 @@ fn adapters() -> &'static [(&'static str, &'static str)] {
     })
 }
 
+/// The language row's choices: `"auto"` first, then every locale discovered
+/// from the locale directories (one choice per `.toml` file), by its own name.
+/// Built once and leaked like [`adapters`]; a locale file dropped into a locale
+/// directory is picked up on the next start with no code change or rebuild.
+fn language_choices() -> &'static [(&'static str, &'static str)] {
+    static ALL: OnceLock<&'static [(&'static str, &'static str)]> = OnceLock::new();
+    ALL.get_or_init(|| {
+        let mut all: Vec<(&'static str, &'static str)> = vec![("auto", "AUTO")];
+        for choice in victory_i18n::discover_locales() {
+            let code = Box::leak(choice.code.into_boxed_str());
+            let name = Box::leak(choice.display_name.into_boxed_str());
+            all.push((code, name));
+        }
+        Box::leak(all.into_boxed_slice())
+    })
+}
+
 const ON_UNSET: &[(&str, &str)] = &[("1", "ON"), ("", "OFF")];
 const UNSET_ON: &[(&str, &str)] = &[("", "OFF"), ("1", "ON")];
 const STAGES: &[(&str, &str)] = &[("2", "2"), ("1", "1"), ("0", "0 OFF")];
@@ -173,6 +256,9 @@ const ABOUT_SHADOW_LIFT: [&str; 3] = [
 
 #[rustfmt::skip]
 const ITEMS: &[Item] = &[
+    // At the very top: the menu's own language, swapped at once (the Switchable
+    // localizer), not at the next start. Its choices come from language_choices().
+    Item { var: UI_LANGUAGE, label: "INTERFACE LANGUAGE", values: &[], live: true },
     Item { var: "VICTORY_ADVISOR", label: "WHAT LIMITS FPS (F2)", values: &[("0", "OFF"), ("1", "ON")], live: true },
     Item { var: "VICTORY_MENU_DLSS", label: "DLSS", values: &[("quality", "QUALITY"), ("balanced", "BALANCED"), ("performance", "PERFORMANCE"), ("ultraperformance", "ULTRA PERFORMANCE"), ("dlaa", "DLAA (NATIVE)"), ("off", "OFF")], live: false },
     Item { var: "VICTORY_MENU_FRAMEGEN", label: "FRAME GENERATION", values: &[("0", "OFF"), ("2", "2X"), ("3", "3X"), ("4", "4X"), ("5", "5X"), ("6", "6X (MOST)")], live: false },
@@ -297,6 +383,11 @@ fn about_item(var: &str) -> [&'static str; 3] {
             "ON: AN ENGLISH KEYBOARD LAYOUT IS USED IN THE GAME",
             "WINDOW, SO ANOTHER LANGUAGE INPUT DOES NOT TAKE THE KEYS.",
             "",
+        ],
+        UI_LANGUAGE => [
+            "THE LANGUAGE OF THIS MENU AND THE PANELS. IT CHANGES AT",
+            "ONCE AND IS KEPT FOR THE NEXT START. AUTO FOLLOWS THE",
+            "WINDOWS LANGUAGE.",
         ],
         ADAPTER => [
             "WHICH GRAPHICS CARD RUNS THE GAME, ON A PC WITH MORE",
@@ -598,9 +689,91 @@ fn index_of(item: &Item, value: &str) -> Option<usize> {
 
 fn shown_value(item: &Item, value: &str) -> String {
     match index_of(item, value) {
-        Some(i) => item.values()[i].1.to_owned(),
-        None if value.is_empty() => "NOT SET".to_owned(),
+        Some(i) => {
+            let (internal, en) = item.values()[i];
+            mt(&value_key(item.var, internal), en)
+        }
+        None if value.is_empty() => mt("menu.common.not_set", "NOT SET"),
         None => value.to_ascii_uppercase(),
+    }
+}
+
+/// Color of an item's value, decided from the internal value and never the
+/// translated text, so it stays correct in every language.
+fn value_color(item: &Item, internal: &str) -> super::font::Rgb {
+    // A value outside the candidate list: unset is gray, an unexpected real
+    // value is plain white.
+    if index_of(item, internal).is_none() {
+        return if internal.is_empty() { theme::MUTED } else { theme::TEXT };
+    }
+    match item.var {
+        // Frame generation: off gray, 2X-6X green.
+        FRAMEGEN => {
+            if internal.is_empty() {
+                theme::MUTED
+            } else {
+                theme::MINT
+            }
+        }
+        // DLSS modes and Series S picture modes are cyan, except DLSS off.
+        DLSS | S_RES => {
+            if internal.is_empty() {
+                theme::MUTED
+            } else {
+                theme::CYAN
+            }
+        }
+        // The key-bindings entry is always cyan ("ENTER OPENS").
+        BINDS => theme::CYAN,
+        // Series X picture: the 1080p-to-1440p mode is white, the rest cyan.
+        X_RES => {
+            if internal == "1080to1440" {
+                theme::TEXT
+            } else {
+                theme::CYAN
+            }
+        }
+        // Neutral probe: ON uses "0.3", OFF uses "0".
+        "VICTORY_PROBE_NEUTRAL" => {
+            if internal == "0" {
+                theme::MUTED
+            } else {
+                theme::MINT
+            }
+        }
+        // Soft views: ON uses "copies", OFF is empty.
+        "VICTORY_SOFT_VIEWS" => {
+            if internal.is_empty() {
+                theme::MUTED
+            } else {
+                theme::MINT
+            }
+        }
+        // Items where only the empty/off entry is gray and every real value white.
+        "VICTORY_AMBIENT" | "VICTORY_AMBIENT_AIR" | "VICTORY_PAINTED_EVERY"
+        | "VICTORY_SHADOW_LIFT" => {
+            let off = internal.is_empty()
+                || (item.var == "VICTORY_SHADOW_LIFT" && internal == "0");
+            if off {
+                theme::MUTED
+            } else {
+                theme::TEXT
+            }
+        }
+        // Name lists, numbers and other plain-white values.
+        "VICTORY_MENU_FG_TYPE" | "VICTORY_MENU_FPS" | "VICTORY_CONTROLS"
+        | ADAPTER | UI_LANGUAGE | "VICTORY_MENU_CONSOLE" | "VICTORY_DLSS_PRESET"
+        | "VICTORY_LEAVE_OUT" | "VICTORY_RELAY" | "VICTORY_CARD_STEPS"
+        | "VICTORY_INDIRECT_BATCH" | "VICTORY_CARD_BUFFERS_MIN_KB"
+        | "VICTORY_JOIN_PARTS" => theme::TEXT,
+        // Plain on/off toggles: green on, gray off.
+        _ => {
+            if internal == "1" {
+                theme::MINT
+            } else {
+                theme::MUTED
+            }
+        }
     }
 }
 
@@ -767,6 +940,11 @@ impl Menu {
         let values: Vec<String> = ITEMS
             .iter()
             .map(|i| {
+                // The language row is persisted in ui-language.txt, not an env
+                // var, so seed it from the saved choice (default "auto").
+                if i.var == UI_LANGUAGE {
+                    return victory_i18n::language_choice();
+                }
                 let v = get(i.var);
                 if i.var == "VICTORY_VEHICLE_AUTO_CENTER" && v != "1" {
                     String::new()
@@ -839,24 +1017,36 @@ impl Menu {
         // 1. IMPORT SAVE picker view
         if self.picking {
             let (right_hint, help) = if crate::settings_pad_mode() != crate::SettingsPadMode::Off {
-                ("ESC / B: BACK", "UP/DOWN PICK   ENTER OR A TWICE TO IMPORT")
+                (
+                    mt("menu.pick.hint.pad", "ESC / B: BACK"),
+                    mt(
+                        "menu.pick.help.pad",
+                        "UP/DOWN PICK   ENTER OR A TWICE TO IMPORT",
+                    ),
+                )
             } else {
-                ("ESC: BACK", PICK_HELP)
+                (
+                    mt("menu.pick.hint.kb", "ESC: BACK"),
+                    mt("menu.pick.help.kb", PICK_HELP),
+                )
             };
-            c.text(pad_x, hdr_y, PICK_TITLE, "Segoe UI", s(17, pct) as i32, true, theme::TEXT, shadow);
-            c.text_right(width as i32 - pad_x, hdr_y + s(3, pct) as i32, right_hint, "Consolas", s(12, pct) as i32, false, theme::MUTED, shadow);
-            c.text(pad_x, hdr_y + s(23, pct) as i32, help, "Consolas", s(11, pct) as i32, false, theme::MUTED, shadow);
+            let pick_title = mt("menu.pick.title", PICK_TITLE);
+            c.text(pad_x, hdr_y, &pick_title, "Segoe UI", s(17, pct) as i32, true, theme::TEXT, shadow);
+            c.text_right(width as i32 - pad_x, hdr_y + s(3, pct) as i32, &right_hint, "Consolas", s(12, pct) as i32, false, theme::MUTED, shadow);
+            c.text(pad_x, hdr_y + s(23, pct) as i32, &help, "Consolas", s(11, pct) as i32, false, theme::MUTED, shadow);
             c.fill_rect(pad_x as u32, div1_y, width.saturating_sub(pad_x as u32), div1_y + border, theme::DIVIDER);
 
             let mut y = (div1_y + s(8, pct)) as i32;
             let mut avail = ROWS;
             if self.imports.is_empty() {
-                c.text(s(22, pct) as i32, y, PICK_NONE, "Consolas", f_row, false, theme::AMBER, shadow);
+                let pick_none = mt("menu.pick.none", PICK_NONE);
+                c.text(s(22, pct) as i32, y, &pick_none, "Consolas", f_row, false, theme::AMBER, shadow);
                 y += row_h;
                 avail = ROWS.saturating_sub(1);
             }
             let total = self.imports.len() + 1;
             let first = self.import_at.saturating_sub(avail / 2).min(total.saturating_sub(avail));
+            let pick_back = mt("menu.pick.back", PICK_BACK);
             for row in first..(first + avail).min(total) {
                 let selected = row == self.import_at;
                 if selected {
@@ -867,7 +1057,7 @@ impl Menu {
                 }
                 let (name, col) = match self.imports.get(row) {
                     Some(n) => (shown_name(n), if selected { theme::CYAN } else { theme::TEXT }),
-                    None => (PICK_BACK.to_owned(), theme::PINK),
+                    None => (pick_back.clone(), theme::PINK),
                 };
                 c.text(s(22, pct) as i32, y, &name, "Consolas", f_row, selected, col, shadow);
                 y += row_h;
@@ -875,14 +1065,20 @@ impl Menu {
 
             c.fill_rect(pad_x as u32, footer_y, width.saturating_sub(pad_x as u32), footer_y + border, theme::DIVIDER);
             let mut fy = (footer_y + s(7, pct)) as i32;
-            for line in ABOUT_PICK {
+            let pick_about = about_block("menu.pick.about", ABOUT_PICK);
+            for line in &pick_about {
                 c.text(pad_x, fy, line, "Consolas", f_foot, false, theme::CYAN, shadow);
                 fy += s(14, pct) as i32;
             }
+            let count = self.imports.len().to_string();
             let note_txt = if self.note.is_empty() {
-                format!("{} IN SAVES", self.imports.len())
+                victory_i18n::t_args_or(
+                    "menu.pick.count",
+                    &[("n", &count)],
+                    "{n} IN SAVES",
+                )
             } else {
-                self.note.clone()
+                display_note(&self.note)
             };
             c.text(pad_x, fy, &note_txt, "Consolas", f_foot, false, theme::AMBER, shadow);
             c.text(pad_x, fy + s(16, pct) as i32, REPO, "Consolas", f_foot, false, theme::MUTED, shadow);
@@ -891,15 +1087,20 @@ impl Menu {
 
         // 2. KEY BINDINGS sub-menu view
         if let Some(b) = &self.binds {
-            c.text(pad_x, hdr_y, BINDS_TITLE, "Segoe UI", s(17, pct) as i32, true, theme::TEXT, shadow);
-            c.text_right(width as i32 - pad_x, hdr_y + s(3, pct) as i32, "ESC: BACK", "Consolas", s(12, pct) as i32, false, theme::MUTED, shadow);
-            c.text(pad_x, hdr_y + s(23, pct) as i32, BINDS_HELP, "Consolas", s(11, pct) as i32, false, theme::MUTED, shadow);
+            let bind_title = mt("menu.bind.title", BINDS_TITLE);
+            c.text(pad_x, hdr_y, &bind_title, "Segoe UI", s(17, pct) as i32, true, theme::TEXT, shadow);
+            let bind_hint = mt("menu.bind.hint", "ESC: BACK");
+            c.text_right(width as i32 - pad_x, hdr_y + s(3, pct) as i32, &bind_hint, "Consolas", s(12, pct) as i32, false, theme::MUTED, shadow);
+            let bind_help = mt("menu.bind.help", BINDS_HELP);
+            c.text(pad_x, hdr_y + s(23, pct) as i32, &bind_help, "Consolas", s(11, pct) as i32, false, theme::MUTED, shadow);
             c.fill_rect(pad_x as u32, div1_y, width.saturating_sub(pad_x as u32), div1_y + border, theme::DIVIDER);
 
             let val_x = s(366, pct) as i32;
             let mut y = (div1_y + s(8, pct)) as i32;
             let total = binds::ROWS.len() + 1;
             let first = b.at.saturating_sub(ROWS / 2).min(total.saturating_sub(ROWS));
+            let none_txt = mt("menu.common.none", "NONE");
+            let bind_back = mt("menu.bind.back", BINDS_BACK);
             for row in first..(first + ROWS).min(total) {
                 let selected = row == b.at;
                 if selected {
@@ -911,14 +1112,16 @@ impl Menu {
                 match binds::ROWS.get(row) {
                     Some((name, label)) => {
                         let value = b.value(name);
-                        let shown = if value.is_empty() { "NONE" } else { &value };
+                        let is_none = value.is_empty();
+                        let shown = if is_none { &none_txt } else { &value };
+                        let row_label = mt(&format!("menu.bind.row.{name}.label"), label);
                         let lbl_col = if selected { theme::TEXT } else { theme::LABEL };
-                        let val_col = if shown == "NONE" { theme::MUTED } else { theme::CYAN };
-                        c.text(s(22, pct) as i32, y, label, "Consolas", f_row, selected, lbl_col, shadow);
+                        let val_col = if is_none { theme::MUTED } else { theme::CYAN };
+                        c.text(s(22, pct) as i32, y, &row_label, "Consolas", f_row, selected, lbl_col, shadow);
                         c.text(val_x, y, shown, "Consolas", f_row, selected, val_col, shadow);
                     }
                     None => {
-                        c.text(s(22, pct) as i32, y, BINDS_BACK, "Consolas", f_row, true, theme::PINK, shadow);
+                        c.text(s(22, pct) as i32, y, &bind_back, "Consolas", f_row, true, theme::PINK, shadow);
                     }
                 }
                 y += row_h;
@@ -926,14 +1129,17 @@ impl Menu {
 
             c.fill_rect(pad_x as u32, footer_y, width.saturating_sub(pad_x as u32), footer_y + border, theme::DIVIDER);
             let mut fy = (footer_y + s(7, pct)) as i32;
-            for line in ABOUT_BINDS {
+            let bind_about = about_block("menu.bind.about", ABOUT_BINDS);
+            for line in &bind_about {
                 c.text(pad_x, fy, line, "Consolas", f_foot, false, theme::CYAN, shadow);
                 fy += s(14, pct) as i32;
             }
+            let immediate = mt("menu.bind.immediate", "SAVED TO BINDINGS.INI IMMEDIATELY");
+            let bind_note = display_note(&self.note);
             let note_txt = if self.note.is_empty() {
-                "SAVED TO BINDINGS.INI IMMEDIATELY"
+                &immediate
             } else {
-                &self.note
+                &bind_note
             };
             c.text(pad_x, fy, note_txt, "Consolas", f_foot, false, theme::AMBER, shadow);
             c.text(pad_x, fy + s(16, pct) as i32, REPO, "Consolas", f_foot, false, theme::MUTED, shadow);
@@ -942,13 +1148,26 @@ impl Menu {
 
         // 3. Normal settings menu
         let (close_hint, help) = match crate::settings_pad_mode() {
-            crate::SettingsPadMode::StickShortcut => ("F1 / ESC / L3+R3 / B", "D-PAD/ARROWS PICK OR CHANGE   A/ENTER APPLY"),
-            crate::SettingsPadMode::MenuOnly => ("F1 / ESC / B: CLOSE", "D-PAD/ARROWS PICK OR CHANGE   A/ENTER APPLY"),
-            crate::SettingsPadMode::Off => ("F1 / ESC: CLOSE", "UP/DOWN PICK   LEFT/RIGHT CHANGE (AUTO-SAVES)   ENTER APPLY"),
+            crate::SettingsPadMode::StickShortcut => (
+                mt("menu.hint.pad_shortcut", "F1 / ESC / L3+R3 / B"),
+                mt("menu.help.pad", "D-PAD/ARROWS PICK OR CHANGE   A/ENTER APPLY"),
+            ),
+            crate::SettingsPadMode::MenuOnly => (
+                mt("menu.hint.pad_menu", "F1 / ESC / B: CLOSE"),
+                mt("menu.help.pad", "D-PAD/ARROWS PICK OR CHANGE   A/ENTER APPLY"),
+            ),
+            crate::SettingsPadMode::Off => (
+                mt("menu.hint.kb", "F1 / ESC: CLOSE"),
+                mt(
+                    "menu.help.kb",
+                    "UP/DOWN PICK   LEFT/RIGHT CHANGE (AUTO-SAVES)   ENTER APPLY",
+                ),
+            ),
         };
-        c.text(pad_x, hdr_y, "VICTORY-NVIDIA SETTINGS", "Segoe UI", s(17, pct) as i32, true, theme::TEXT, shadow);
-        c.text_right(width as i32 - pad_x, hdr_y + s(3, pct) as i32, close_hint, "Consolas", s(12, pct) as i32, false, theme::MUTED, shadow);
-        c.text(pad_x, hdr_y + s(23, pct) as i32, help, "Consolas", s(11, pct) as i32, false, theme::MUTED, shadow);
+        let title = mt("menu.title", "VICTORY-NVIDIA SETTINGS");
+        c.text(pad_x, hdr_y, &title, "Segoe UI", s(17, pct) as i32, true, theme::TEXT, shadow);
+        c.text_right(width as i32 - pad_x, hdr_y + s(3, pct) as i32, &close_hint, "Consolas", s(12, pct) as i32, false, theme::MUTED, shadow);
+        c.text(pad_x, hdr_y + s(23, pct) as i32, &help, "Consolas", s(11, pct) as i32, false, theme::MUTED, shadow);
         c.fill_rect(pad_x as u32, div1_y, width.saturating_sub(pad_x as u32), div1_y + border, theme::DIVIDER);
 
         let rows = self.rows();
@@ -972,29 +1191,28 @@ impl Menu {
                 let is_changed = *value != self.started[row];
                 let is_live = live(item);
                 let lbl_col = if selected { theme::TEXT } else { theme::LABEL };
-                c.text(s(22, pct) as i32, y, item.label, "Consolas", f_row, selected, lbl_col, shadow);
+                let label = mt(&label_key(item.var), item.label);
+                c.text(s(22, pct) as i32, y, &label, "Consolas", f_row, selected, lbl_col, shadow);
 
-                let val_col = match shown.as_str() {
-                    "ON" | "2X" | "3X" | "4X" | "5X" | "6X (MOST)" => theme::MINT,
-                    "OFF" | "0% (OFF)" | "NOT SET" => theme::MUTED,
-                    "DLSS" | "QUALITY" | "BALANCED" | "PERFORMANCE" | "ULTRA PERFORMANCE"
-                    | "DLAA (NATIVE)" | "3840X2160" | "2560X1440" | "1280X720 (THE GAME)"
-                    | "1113X626" | "960X540" | "640X360 (FASTEST)" | "ENTER OPENS" => theme::CYAN,
-                    _ => theme::TEXT,
-                };
+                let val_col = value_color(item, value);
                 let val_txt = format!("< {shown} >");
                 c.text(val_x, y, &val_txt, "Consolas", f_row, selected, val_col, shadow);
 
+                let live_tag = mt("menu.common.live", "LIVE");
                 let tag = if is_changed {
-                    if is_live { "*LIVE" } else { "*" }
+                    if is_live {
+                        format!("*{live_tag}")
+                    } else {
+                        "*".to_owned()
+                    }
                 } else if is_live {
-                    "LIVE"
+                    live_tag
                 } else {
-                    ""
+                    String::new()
                 };
                 if !tag.is_empty() {
                     let tag_col = if is_changed { theme::AMBER } else { theme::MINT };
-                    c.text_right(width as i32 - pad_x, y + s(2, pct) as i32, tag, "Consolas", f_tag, true, tag_col, shadow);
+                    c.text_right(width as i32 - pad_x, y + s(2, pct) as i32, &tag, "Consolas", f_tag, true, tag_col, shadow);
                 }
             } else {
                 let act_idx = row - ITEMS.len();
@@ -1009,7 +1227,8 @@ impl Menu {
                 } else {
                     theme::LABEL
                 };
-                c.text(s(22, pct) as i32, y, ACTIONS[act_idx], "Consolas", f_row, true, act_col, shadow);
+                let act_label = mt(&action_key(act_idx), ACTIONS[act_idx]);
+                c.text(s(22, pct) as i32, y, &act_label, "Consolas", f_row, true, act_col, shadow);
             }
             y += row_h;
         }
@@ -1018,54 +1237,66 @@ impl Menu {
         c.fill_rect(pad_x as u32, footer_y, width.saturating_sub(pad_x as u32), footer_y + border, theme::DIVIDER);
         let mut fy = (footer_y + s(7, pct)) as i32;
         let streamline_configured = std::env::var_os("VICTORY_STREAMLINE_DIR").is_some();
-        let (about, about_col): ([&str; 3], _) = if self.at == ITEMS.len() + PRELOAD {
-            (ABOUT_PRELOAD, theme::CYAN)
+        let (en_about, about_base, about_col): ([&str; 3], String, _) = if self.at == ITEMS.len() + PRELOAD {
+            (ABOUT_PRELOAD, "menu.action.preload.about".to_owned(), theme::CYAN)
         } else if self.at == ITEMS.len() + CLEAR {
-            (ABOUT_CLEAR, theme::AMBER)
+            (ABOUT_CLEAR, "menu.action.clear.about".to_owned(), theme::AMBER)
         } else if self.at == ITEMS.len() + EXPORT {
-            (ABOUT_EXPORT, theme::CYAN)
+            (ABOUT_EXPORT, "menu.action.export.about".to_owned(), theme::CYAN)
         } else if self.at == ITEMS.len() + IMPORT {
-            (ABOUT_IMPORT, theme::CYAN)
+            (ABOUT_IMPORT, "menu.action.import.about".to_owned(), theme::CYAN)
         } else if ITEMS.get(self.at).is_some_and(|i| i.var == MFG) {
-            (ABOUT_MFG, theme::AMBER)
+            (ABOUT_MFG, format!("menu.item.{MFG}.about"), theme::AMBER)
         } else if ITEMS.get(self.at).is_some_and(|i| i.var == S_RES) {
-            (ABOUT_S_RES, theme::CYAN)
+            (ABOUT_S_RES, format!("menu.item.{S_RES}.about"), theme::CYAN)
         } else if ITEMS.get(self.at).is_some_and(|i| i.var == FORCE_MFG) {
-            (ABOUT_FORCE_MFG, theme::AMBER)
+            (ABOUT_FORCE_MFG, format!("menu.item.{FORCE_MFG}.about"), theme::AMBER)
         } else if ITEMS.get(self.at).is_some_and(|i| i.var == "VICTORY_SHADOW_LIFT") {
-            (ABOUT_SHADOW_LIFT, theme::CYAN)
+            (ABOUT_SHADOW_LIFT, "menu.item.VICTORY_SHADOW_LIFT.about".to_owned(), theme::CYAN)
         } else if ITEMS.get(self.at).is_some_and(|i| i.var == DLSS)
             && !matches!(self.values[self.at].as_str(), "" | "off")
             && !streamline_configured
         {
-            (ABOUT_NO_DLSS, theme::AMBER)
+            (ABOUT_NO_DLSS, "menu.item.VICTORY_MENU_DLSS.no_dlss".to_owned(), theme::AMBER)
         } else if ITEMS.get(self.at).is_some_and(|i| i.var == FRAMEGEN && !live(i))
             && !matches!(self.values[self.at].as_str(), "" | "0")
         {
-            (ABOUT_FRAMEGEN_RESTART, theme::AMBER)
+            (ABOUT_FRAMEGEN_RESTART, "menu.item.VICTORY_MENU_FRAMEGEN.restart".to_owned(), theme::AMBER)
         } else if self.at == ITEMS.len() + SAVE_RESTART {
-            (ABOUT_SAVE_RESTART, theme::PINK)
+            (ABOUT_SAVE_RESTART, "menu.action.save_restart.about".to_owned(), theme::PINK)
         } else if self.at == ITEMS.len() + SAVE_NEXT {
-            (ABOUT_SAVE_NEXT, theme::CYAN)
+            (ABOUT_SAVE_NEXT, "menu.action.save_next.about".to_owned(), theme::CYAN)
         } else if self.at == ITEMS.len() + SAVE_QUIT {
-            (ABOUT_SAVE_QUIT, theme::PINK)
+            (ABOUT_SAVE_QUIT, "menu.action.save_quit.about".to_owned(), theme::PINK)
         } else if self.at == ITEMS.len() + RESET {
-            (ABOUT_RESET, theme::AMBER)
+            (ABOUT_RESET, "menu.action.reset.about".to_owned(), theme::AMBER)
         } else if self.at == ITEMS.len() + CLOSE {
-            (ABOUT_CLOSE, theme::MUTED)
+            (ABOUT_CLOSE, "menu.action.close.about".to_owned(), theme::MUTED)
         } else {
-            (ITEMS.get(self.at).map_or([""; 3], |i| about_item(i.var)), theme::CYAN)
+            let item = ITEMS.get(self.at);
+            let var = item.map_or("", |i| i.var);
+            (
+                item.map_or([""; 3], |i| about_item(i.var)),
+                format!("menu.item.{var}.about"),
+                theme::CYAN,
+            )
         };
-        for line in about {
+        let about = about_block(&about_base, en_about);
+        for line in &about {
             if !line.is_empty() {
                 c.text(pad_x, fy, line, "Consolas", f_foot, false, about_col, shadow);
             }
             fy += s(14, pct) as i32;
         }
+        let default_note = mt(
+            "menu.footer.changed",
+            "* = CHANGED (AUTO-SAVED, APPLIES NEXT START UNLESS LIVE)",
+        );
+        let footer_note = display_note(&self.note);
         let note_txt = if self.note.is_empty() {
-            "* = CHANGED (AUTO-SAVED, APPLIES NEXT START UNLESS LIVE)"
+            &default_note
         } else {
-            &self.note
+            &footer_note
         };
         c.text(pad_x, fy, note_txt, "Consolas", f_foot, false, theme::AMBER, shadow);
         c.text(pad_x, fy + s(16, pct) as i32, REPO, "Consolas", f_foot, false, theme::MUTED, shadow);
@@ -1101,12 +1332,13 @@ impl Menu {
     fn hear_binding(&mut self) {
         let Some(b) = self.binds.as_mut() else { return };
         let Some(vk) = b.heard() else { return };
-        let (name, label) = binds::ROWS[b.at];
+        let (name, en_label) = binds::ROWS[b.at];
         let key = binds::name(vk);
+        let row_label = mt(&format!("menu.bind.row.{name}.label"), en_label);
         self.note = if b.set(name, &key) {
-            format!("{label}: {}", key.to_ascii_uppercase())
+            format!("{row_label}: {}", key.to_ascii_uppercase())
         } else {
-            "COULD NOT SAVE BINDINGS.INI".to_owned()
+            mt("menu.bind.save_failed", "COULD NOT SAVE BINDINGS.INI")
         };
         self.note = self.note.chars().take(COLUMNS as usize).collect();
         self.changed = true;
@@ -1126,7 +1358,33 @@ impl Menu {
         }
         self.note.clear();
         if item.var == FRAMEGEN && !live(item) && !matches!(self.values[i].as_str(), "" | "0") {
-            "RESTART REQUIRED TO ENABLE FRAME GENERATION".clone_into(&mut self.note);
+            self.note = mt(
+                "menu.note.framegen_restart",
+                "RESTART REQUIRED TO ENABLE FRAME GENERATION",
+            );
+        }
+        if item.var == UI_LANGUAGE {
+            // The environment variable is already set above; now swap the active
+            // localizer and persist the choice so the next start keeps it.
+            let target = victory_i18n::effective_locale(&self.values[i]);
+            if victory_i18n::localizer().switch_locale(&target) {
+                self.note = match victory_i18n::save_language_choice(&self.values[i]) {
+                    Ok(()) => mt("menu.note.language_saved", "LANGUAGE SAVED, APPLIED NOW"),
+                    Err(e) => {
+                        let err = e.to_string();
+                        victory_i18n::t_args_or(
+                            "menu.note.language_save_failed",
+                            &[("error", err.as_str())],
+                            "LANGUAGE ON, SAVE FAILED: {error}",
+                        )
+                    }
+                };
+            } else {
+                self.note = mt(
+                    "menu.note.language_cannot_switch",
+                    "LANGUAGE CANNOT BE SWITCHED",
+                );
+            }
         }
         self.match_series_s(item.var);
     }
@@ -1175,7 +1433,7 @@ impl Menu {
 
     fn save(&mut self) -> bool {
         let Some(path) = settings_file() else {
-            self.note = "NO FOLDER FOR THE SETTINGS FILE".to_owned();
+            self.note = mt("menu.note.no_folder", "NO FOLDER FOR THE SETTINGS FILE");
             return false;
         };
         if let Some(dir) = path.parent() {
@@ -1191,6 +1449,11 @@ impl Menu {
             if self.values[i] == self.started[i] {
                 continue;
             }
+            // The interface language has its own persistence (ui-language.txt)
+            // and is swapped live, so it is never written to the game settings.
+            if item.var == UI_LANGUAGE {
+                continue;
+            }
             kept.retain(|(k, _)| k != item.var);
             kept.push((item.var.to_owned(), self.values[i].clone()));
         }
@@ -1203,16 +1466,18 @@ impl Menu {
                 tracing::info!(path = %path.display(), "settings menu: saved");
                 self.started = self.values.clone();
                 self.note = if std::env::var_os("VICTORY_MENU_FILE").is_some() {
-                    "SAVED. APPLIES AT THE NEXT START"
+                    mt("menu.note.saved_next", "SAVED. APPLIES AT THE NEXT START")
                 } else {
-                    "SAVED. APPLIES WHEN VICTORY.EXE STARTS THE GAME"
-                }
-                .to_owned();
+                    mt(
+                        "menu.note.saved_launcher",
+                        "SAVED. APPLIES WHEN VICTORY.EXE STARTS THE GAME",
+                    )
+                };
                 true
             }
             Err(e) => {
                 tracing::warn!(error = %e, "settings menu: not saved");
-                self.note = "COULD NOT SAVE THE SETTINGS FILE".to_owned();
+                self.note = mt("menu.note.save_failed", "COULD NOT SAVE THE SETTINGS FILE");
                 false
             }
         }
@@ -1228,7 +1493,10 @@ impl Menu {
             Some(_) => ("$env:VICTORY_MENU_PLAY".to_owned(), get("VICTORY_MENU_ARGS")),
             None => {
                 let Some(exe) = std::env::current_exe().ok().filter(|_| own_command) else {
-                    self.note = "SAVED. START THE LAUNCHER AGAIN YOURSELF".to_owned();
+                    self.note = mt(
+                        "menu.note.relaunch_yourself",
+                        "SAVED. START THE LAUNCHER AGAIN YOURSELF",
+                    );
                     return;
                 };
                 let args: Vec<String> = std::env::args_os().skip(1).map(|a| quoted(&a)).collect();
@@ -1255,7 +1523,7 @@ impl Menu {
             }
             Err(e) => {
                 tracing::warn!(error = %e, "settings menu: restart failed");
-                self.note = "SAVED, BUT THE RESTART FAILED".to_owned();
+                self.note = mt("menu.note.restart_failed", "SAVED, BUT THE RESTART FAILED");
             }
         }
     }
@@ -1284,7 +1552,10 @@ impl Menu {
             self.restart(Then::Play);
         } else {
             tracing::warn!(mark = %mark.display(), "first start: the warmed mark could not be written; the game goes on, no restart");
-            self.note = "WARMED UP, BUT THE MARK WOULD NOT WRITE: THIS RUN GOES ON".to_owned();
+            self.note = mt(
+                "menu.note.warmup_mark",
+                "WARMED UP, BUT THE MARK WOULD NOT WRITE: THIS RUN GOES ON",
+            );
         }
     }
 
@@ -1296,52 +1567,79 @@ impl Menu {
 
     fn export_save(&mut self) {
         let (Some(data), Some(share)) = (crate::save_share::data(), crate::save_share::share()) else {
-            self.note = "SAVE FOLDERS NOT KNOWN IN THIS START".to_owned();
+            self.note = mt(
+                "menu.note.save_folders_unknown",
+                "SAVE FOLDERS NOT KNOWN IN THIS START",
+            );
             return;
         };
         let name = format!("save {}", crate::save_share::stamp());
         match crate::save_share::export(&data, &share, &name) {
             Ok(to) => {
                 tracing::info!(to = %to.display(), "settings menu: save exported");
-                self.note = format!("EXPORTED TO SAVES: {}.ZIP", shown_name(&name));
+                let shown = shown_name(&name);
+                self.note = victory_i18n::t_args_or(
+                    "menu.note.exported",
+                    &[("name", shown.as_str())],
+                    "EXPORTED TO SAVES: {name}.ZIP",
+                );
                 self.read_imports();
             }
             Err(e) => {
                 tracing::warn!(error = %e, share = %share.display(), "settings menu: save not exported");
                 self.note = if e.kind() == std::io::ErrorKind::NotFound {
-                    "NOTHING TO EXPORT: THE GAME HAS NOT SAVED YET"
+                    mt(
+                        "menu.note.nothing_to_export",
+                        "NOTHING TO EXPORT: THE GAME HAS NOT SAVED YET",
+                    )
                 } else {
-                    "EXPORT FAILED: THE GAME FOLDER CANNOT BE WRITTEN"
-                }
-                .to_owned();
+                    mt(
+                        "menu.note.export_failed",
+                        "EXPORT FAILED: THE GAME FOLDER CANNOT BE WRITTEN",
+                    )
+                };
             }
         }
     }
 
     fn import_save(&mut self) {
         let (Some(data), Some(share)) = (crate::save_share::data(), crate::save_share::share()) else {
-            self.note = "SAVE FOLDERS NOT KNOWN IN THIS START".to_owned();
+            self.note = mt(
+                "menu.note.save_folders_unknown",
+                "SAVE FOLDERS NOT KNOWN IN THIS START",
+            );
             return;
         };
         let Some(name) = self.imports.get(self.import_at).cloned() else {
-            self.note = "NO SAVE TO IMPORT: PUT ONE IN SAVES FIRST".to_owned();
+            self.note = mt(
+                "menu.note.no_save_to_import",
+                "NO SAVE TO IMPORT: PUT ONE IN SAVES FIRST",
+            );
             return;
         };
         if let Err(e) = crate::save_share::stage(&data, &share, &name) {
             tracing::warn!(error = %e, name, "settings menu: save import not staged");
             self.note = if e.kind() == std::io::ErrorKind::NotFound {
-                "IMPORT FAILED: NO SAVE IN THAT ZIP"
+                mt(
+                    "menu.note.import_no_save",
+                    "IMPORT FAILED: NO SAVE IN THAT ZIP",
+                )
             } else {
-                "IMPORT FAILED: THAT ZIP IS DAMAGED OR NOT A SAVE"
-            }
-            .to_owned();
+                mt(
+                    "menu.note.import_bad_zip",
+                    "IMPORT FAILED: THAT ZIP IS DAMAGED OR NOT A SAVE",
+                )
+            };
             return;
         }
         tracing::info!(name, "settings menu: save import staged; put in place at the next start");
         self.note.clear();
         self.restart_as(Then::Play, true);
         if !self.note.is_empty() {
-            self.note = "IMPORTED, BUT THE RESTART FAILED: CLOSE THE GAME NOW".to_owned();
+            self.note = mt(
+                "menu.note.import_restart_failed",
+                "IMPORTED, BUT THE RESTART FAILED: CLOSE THE GAME NOW",
+            );
         }
     }
 
@@ -1349,13 +1647,16 @@ impl Menu {
         if let Some(path) = settings_file() {
             let _ = std::fs::remove_file(path);
         }
-        self.note = "RESET. PLAY DEFAULTS AT THE NEXT START".to_owned();
+        self.note = mt(
+            "menu.note.reset_done",
+            "RESET. PLAY DEFAULTS AT THE NEXT START",
+        );
     }
 
     fn change_and_save(&mut self, i: usize, step: isize) {
         self.change(i, step);
         if self.save() && live(&ITEMS[i]) {
-            self.note = "SAVED. ON NOW".to_owned();
+            self.note = mt("menu.note.saved_on_now", "SAVED. ON NOW");
         }
     }
 
@@ -1453,14 +1754,30 @@ impl Menu {
                         VK_RETURN if b.at == binds::ROWS.len() => self.binds = None,
                         VK_LEFT | VK_RIGHT if sensitivity => {
                             self.note = match b.sensitivity(if vk == VK_LEFT { -1 } else { 1 }) {
-                                Some(v) => format!("MOUSE SENSITIVITY: {v}"),
-                                None => "COULD NOT SAVE BINDINGS.INI".to_owned(),
+                                Some(v) => victory_i18n::t_args_or(
+                                    "menu.note.sensitivity",
+                                    &[("v", v.as_str())],
+                                    "MOUSE SENSITIVITY: {v}",
+                                ),
+                                None => mt(
+                                    "menu.bind.save_failed",
+                                    "COULD NOT SAVE BINDINGS.INI",
+                                ),
                             };
                         }
                         VK_RETURN if !sensitivity => {
-                            let label = binds::ROWS[b.at].1;
+                            let (bind_name, en_label) = binds::ROWS[b.at];
+                            let row_label =
+                                mt(&format!("menu.bind.row.{bind_name}.label"), en_label);
                             b.listen();
-                            self.note = format!("PRESS A KEY OR MOUSE BUTTON: {label}").chars().take(COLUMNS as usize).collect();
+                            self.note = victory_i18n::t_args_or(
+                                "menu.note.press_key",
+                                &[("label", row_label.as_str())],
+                                "PRESS A KEY OR MOUSE BUTTON: {label}",
+                            )
+                            .chars()
+                            .take(COLUMNS as usize)
+                            .collect();
                         }
                         _ => {}
                     }
@@ -1478,7 +1795,7 @@ impl Menu {
                         self.binds = Some(b);
                         self.note.clear();
                     }
-                    None => BINDS_OFF.clone_into(&mut self.note),
+                    None => self.note = mt("menu.bind.off", BINDS_OFF),
                 },
                 VK_RETURN if self.at < ITEMS.len() => self.change_and_save(self.at, 1),
                 VK_RETURN => match self.at - ITEMS.len() {

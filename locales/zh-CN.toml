@@ -1,0 +1,651 @@
+# 简体中文语言文件。键集合与 en.toml 完全对齐；
+# 所有键用引号包裹，使其中的点和逗号保持字面含义；{name} 为占位符。
+
+# ── 框架：标题、提示与帮助 ────────────────────────────────────────
+"menu.title" = "VICTORY-NVIDIA 设置"
+"menu.hint.kb" = "F1 / ESC：关闭"
+"menu.hint.pad_shortcut" = "F1 / ESC / L3+R3 / B"
+"menu.hint.pad_menu" = "F1 / ESC / B：关闭"
+"menu.help.kb" = "上/下选择   左/右更改（自动保存）   回车确认"
+"menu.help.pad" = "十字键/方向键选择或更改   A/回车选定"
+
+# ── 通用词 ───────────────────────────────────────────────────────
+"menu.common.not_set" = "未设置"
+"menu.common.none" = "无"
+"menu.common.live" = "即时"
+
+# ── 两次回车确认标记 ─────────────────────────────────────────────
+"menu.confirm.preload" = "再次回车：保存、关闭游戏并预载"
+"menu.confirm.clear" = "再次回车：保存、关闭游戏并清除着色器"
+"menu.confirm.import" = "再次回车：导入并重启游戏"
+
+# ════════════════════════════════════════════════════════════════
+# 设置项（顺序与 ITEMS 一致）
+# ════════════════════════════════════════════════════════════════
+
+# 0. 界面语言
+"menu.item.VICTORY_UI_LANGUAGE.label" = "界面语言"
+"menu.item.VICTORY_UI_LANGUAGE.value.auto" = "自动"
+"menu.item.VICTORY_UI_LANGUAGE.value.en" = "English"
+"menu.item.VICTORY_UI_LANGUAGE.value.zh-CN" = "简体中文"
+"menu.item.VICTORY_UI_LANGUAGE.value.zh-TW" = "繁體中文"
+"menu.item.VICTORY_UI_LANGUAGE.value.ja" = "日本語"
+"menu.item.VICTORY_UI_LANGUAGE.value.ko" = "한국어"
+"menu.item.VICTORY_UI_LANGUAGE.value.fr-FR" = "Français"
+"menu.item.VICTORY_UI_LANGUAGE.value.ru-RU" = "Русский"
+"menu.item.VICTORY_UI_LANGUAGE.about.0" = "此菜单及各面板的语言。立即更改"
+"menu.item.VICTORY_UI_LANGUAGE.about.1" = "并为下次启动保留。自动模式遵循"
+"menu.item.VICTORY_UI_LANGUAGE.about.2" = "Windows 语言。"
+
+# 1. 帧率限制顾问
+"menu.item.VICTORY_ADVISOR.label" = "限制帧率的因素 (F2)"
+"menu.item.VICTORY_ADVISOR.value.0" = "关闭"
+"menu.item.VICTORY_ADVISOR.value.1" = "开启"
+"menu.item.VICTORY_ADVISOR.about.0" = "顶部一行说明是什么在拖慢帧率"
+"menu.item.VICTORY_ADVISOR.about.1" = "（显卡、CPU、仍在生成的着色器）以及"
+"menu.item.VICTORY_ADVISOR.about.2" = "可能的帮助。游戏中按 F2 可开关。"
+
+# 2. DLSS
+"menu.item.VICTORY_MENU_DLSS.label" = "DLSS"
+"menu.item.VICTORY_MENU_DLSS.value.quality" = "质量"
+"menu.item.VICTORY_MENU_DLSS.value.balanced" = "平衡"
+"menu.item.VICTORY_MENU_DLSS.value.performance" = "性能"
+"menu.item.VICTORY_MENU_DLSS.value.ultraperformance" = "超级性能"
+"menu.item.VICTORY_MENU_DLSS.value.dlaa" = "DLAA（原生）"
+"menu.item.VICTORY_MENU_DLSS.value.off" = "关闭"
+"menu.item.VICTORY_MENU_DLSS.about.0" = "NVIDIA DLSS：游戏以更小画面渲染，再由"
+"menu.item.VICTORY_MENU_DLSS.about.1" = "DLSS 放大。质量画质最佳，性能速度更快。"
+"menu.item.VICTORY_MENU_DLSS.about.2" = "需 RTX 显卡。关闭：按游戏原生画面渲染。"
+"menu.item.VICTORY_MENU_DLSS.no_dlss.0" = "缺少 NVIDIA DLSS 文件（约 70 MB，来自 NVIDIA）。"
+"menu.item.VICTORY_MENU_DLSS.no_dlss.1" = "在 victory play 中立即保存并重启以下载。"
+"menu.item.VICTORY_MENU_DLSS.no_dlss.2" = "脚本启动器请运行 GET-NVIDIA-DLSS.CMD。"
+
+# 3. 帧生成
+"menu.item.VICTORY_MENU_FRAMEGEN.label" = "帧生成"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.0" = "关闭"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.2" = "2 倍"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.3" = "3 倍"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.4" = "4 倍"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.5" = "5 倍"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.6" = "6 倍（最高）"
+"menu.item.VICTORY_MENU_FRAMEGEN.about.0" = "在游戏帧之间插入生成帧：画面更流畅，"
+"menu.item.VICTORY_MENU_FRAMEGEN.about.1" = "但输入延迟略增。2 倍显示两倍帧数。"
+"menu.item.VICTORY_MENU_FRAMEGEN.about.2" = "3 倍及以上需 RTX 50 显卡（或模组）。"
+"menu.item.VICTORY_MENU_FRAMEGEN.restart.0" = "需重启才能启用帧生成：本次运行"
+"menu.item.VICTORY_MENU_FRAMEGEN.restart.1" = "未启用它。立即保存并重启可开启。"
+"menu.item.VICTORY_MENU_FRAMEGEN.restart.2" = "之后更改或关闭都即时生效。"
+
+# 4. 帧生成类型
+"menu.item.VICTORY_MENU_FG_TYPE.label" = "帧生成类型"
+"menu.item.VICTORY_MENU_FG_TYPE.value.auto" = "自动"
+"menu.item.VICTORY_MENU_FG_TYPE.value.dlss" = "DLSS"
+"menu.item.VICTORY_MENU_FG_TYPE.value.fsr" = "FSR 3（旧显卡）"
+"menu.item.VICTORY_MENU_FG_TYPE.value.fsr4" = "FSR 4（实验性）"
+"menu.item.VICTORY_MENU_FG_TYPE.about.0" = "选择帧生成方式：RTX 40 及以上用 DLSS，"
+"menu.item.VICTORY_MENU_FG_TYPE.about.1" = "旧显卡用 AMD FSR 3（仅 2 倍）。自动会"
+"menu.item.VICTORY_MENU_FG_TYPE.about.2" = "根据你的显卡选择。"
+
+# 5. 过场动画时暂停帧生成
+"menu.item.VICTORY_MOVIE_GATE.label" = "过场动画时暂停帧生成"
+"menu.item.VICTORY_MOVIE_GATE.value.empty" = "关闭"
+"menu.item.VICTORY_MOVIE_GATE.value.1" = "开启"
+"menu.item.VICTORY_MOVIE_GATE.about.0" = "开启：游戏播放动画时暂停帧生成。"
+"menu.item.VICTORY_MOVIE_GATE.about.1" = "开放世界中游戏几乎每帧都在处理动画，"
+"menu.item.VICTORY_MOVIE_GATE.about.2" = "所以开启可能让帧生成全程关闭。"
+
+# 6. MFG 解锁器
+"menu.item.VICTORY_MFG_UNLOCKER.label" = "MFG 解锁器（模组，RTX 20/30）"
+"menu.item.VICTORY_MFG_UNLOCKER.value.empty" = "关闭"
+"menu.item.VICTORY_MFG_UNLOCKER.value.1" = "开启"
+"menu.item.VICTORY_MFG_UNLOCKER.about.0" = "第三方模组：让 RTX 20 和 30 显卡支持"
+"menu.item.VICTORY_MFG_UNLOCKER.about.1" = "DLSS 帧生成。开启：从其 GitHub 下载后运行。"
+"menu.item.VICTORY_MFG_UNLOCKER.about.2" = "NVIDIA 不提供支持。游戏出错请关闭。"
+
+# 7. RTX 40 强制 3 倍
+"menu.item.VICTORY_FORCE_MFG_RTX40.label" = "RTX 40 强制 3 倍（模组）"
+"menu.item.VICTORY_FORCE_MFG_RTX40.value.empty" = "关闭"
+"menu.item.VICTORY_FORCE_MFG_RTX40.value.1" = "开启"
+"menu.item.VICTORY_FORCE_MFG_RTX40.about.0" = "RTX 40：通过 MFG 解锁器实现 3 倍帧生成。"
+"menu.item.VICTORY_FORCE_MFG_RTX40.about.1" = "RTX 40 无翻转计量：节奏不如 2 倍平稳。"
+"menu.item.VICTORY_FORCE_MFG_RTX40.about.2" = "显卡性能不足时保持 2 倍。下次启动生效。"
+
+# 8. 帧率上限
+"menu.item.VICTORY_MENU_FPS.label" = "帧率上限"
+"menu.item.VICTORY_MENU_FPS.value.1000" = "无限制"
+"menu.item.VICTORY_MENU_FPS.value.120" = "120"
+"menu.item.VICTORY_MENU_FPS.value.60" = "60"
+"menu.item.VICTORY_MENU_FPS.value.30" = "30（游戏默认）"
+"menu.item.VICTORY_MENU_FPS.about.0" = "每秒显示的最大帧数。30 是游戏在主机上"
+"menu.item.VICTORY_MENU_FPS.about.1" = "的运行帧率。限制可保持帧速平稳、显卡更凉。"
+"menu.item.VICTORY_MENU_FPS.about.2" = "无限制：由电脑性能决定。"
+
+# 9. 顶部帧率显示
+"menu.item.VICTORY_FPS_LINE.label" = "顶部帧率显示"
+"menu.item.VICTORY_FPS_LINE.value.0" = "关闭"
+"menu.item.VICTORY_FPS_LINE.value.1" = "开启"
+"menu.item.VICTORY_FPS_LINE.about.0" = "屏幕顶部显示帧率和每帧"
+"menu.item.VICTORY_FPS_LINE.about.1" = "耗时的那一行。"
+"menu.item.VICTORY_FPS_LINE.about.2" = ""
+
+# 10. 统计面板
+"menu.item.VICTORY_PANEL.label" = "统计面板 (F3)"
+"menu.item.VICTORY_PANEL.value.0" = "关闭"
+"menu.item.VICTORY_PANEL.value.1" = "开启"
+"menu.item.VICTORY_PANEL.about.0" = "一组数字：帧耗时、显卡和内存占用、"
+"menu.item.VICTORY_PANEL.about.1" = "被跳过或等待的项目。游戏中按 F3 可"
+"menu.item.VICTORY_PANEL.about.2" = "开关。"
+
+# 11. 全屏（无边框）
+"menu.item.VICTORY_FULLSCREEN.label" = "全屏（无边框）"
+"menu.item.VICTORY_FULLSCREEN.value.empty" = "关闭"
+"menu.item.VICTORY_FULLSCREEN.value.1" = "开启"
+"menu.item.VICTORY_FULLSCREEN.about.0" = "开启：游戏以无边框窗口填满屏幕。"
+"menu.item.VICTORY_FULLSCREEN.about.1" = "关闭：可移动、可调整大小的普通窗口。"
+"menu.item.VICTORY_FULLSCREEN.about.2" = ""
+
+# 12. 控制方式
+"menu.item.VICTORY_CONTROLS.label" = "控制方式"
+"menu.item.VICTORY_CONTROLS.value.empty" = "自动"
+"menu.item.VICTORY_CONTROLS.value.keyboard" = "键盘"
+"menu.item.VICTORY_CONTROLS.value.gamepad" = "手柄"
+"menu.item.VICTORY_CONTROLS.value.dualsense" = "DualSense（原生）"
+"menu.item.VICTORY_CONTROLS.about.0" = "自动：键鼠开启时显示键盘提示，否则显示"
+"menu.item.VICTORY_CONTROLS.about.1" = "手柄提示。手柄、DualSense：仅手柄。"
+"menu.item.VICTORY_CONTROLS.about.2" = "键盘：游戏始终识别键盘和鼠标。"
+
+# 13. 鼠标捕获
+"menu.item.VICTORY_MOUSE_CAPTURE.label" = "鼠标捕获"
+"menu.item.VICTORY_MOUSE_CAPTURE.value.empty" = "关闭"
+"menu.item.VICTORY_MOUSE_CAPTURE.value.1" = "开启"
+"menu.item.VICTORY_MOUSE_CAPTURE.about.0" = "开启：鼠标锁定在游戏窗口内，游戏时"
+"menu.item.VICTORY_MOUSE_CAPTURE.about.1" = "隐藏指针。关闭：指针可自由移动。"
+"menu.item.VICTORY_MOUSE_CAPTURE.about.2" = ""
+
+# 14. 鼠标和键盘
+"menu.item.VICTORY_MNK.label" = "鼠标和键盘"
+"menu.item.VICTORY_MNK.value.empty" = "关闭"
+"menu.item.VICTORY_MNK.value.1" = "开启"
+"menu.item.VICTORY_MNK.about.0" = "开启：用键盘和鼠标游玩（按键见按键绑定），"
+"menu.item.VICTORY_MNK.about.1" = "游戏显示键盘提示。"
+"menu.item.VICTORY_MNK.about.2" = "关闭：仅手柄，显示手柄提示。"
+
+# 15. 按键绑定
+"menu.item.VICTORY_MENU_KEY_BINDINGS.label" = "按键绑定"
+"menu.item.VICTORY_MENU_KEY_BINDINGS.value.empty" = "回车打开"
+"menu.item.VICTORY_MENU_KEY_BINDINGS.about.0" = "回车打开动作及其按键列表，可为某个"
+"menu.item.VICTORY_MENU_KEY_BINDINGS.about.1" = "动作设置其他按键或鼠标键。需先开启"
+"menu.item.VICTORY_MENU_KEY_BINDINGS.about.2" = "鼠标和键盘。"
+
+# 16. 载具自动回正
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.label" = "载具自动回正"
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.value.empty" = "关闭"
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.value.1" = "开启"
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.about.0" = "开启：驾驶载具时镜头自动回到车尾"
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.about.1" = "视角。关闭：镜头停留在你转向的位置。"
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.about.2" = ""
+
+# 17. 英文键盘
+"menu.item.VICTORY_IME_ENGLISH.label" = "英文键盘"
+"menu.item.VICTORY_IME_ENGLISH.value.empty" = "关闭"
+"menu.item.VICTORY_IME_ENGLISH.value.1" = "开启"
+"menu.item.VICTORY_IME_ENGLISH.about.0" = "开启：游戏窗口内使用英文键盘布局，"
+"menu.item.VICTORY_IME_ENGLISH.about.1" = "其他语言输入法不会占用按键。"
+"menu.item.VICTORY_IME_ENGLISH.about.2" = ""
+
+# 18. 显卡
+"menu.item.VICTORY_ADAPTER.label" = "显卡"
+"menu.item.VICTORY_ADAPTER.value.empty" = "自动"
+"menu.item.VICTORY_ADAPTER.about.0" = "多显卡电脑上选择由哪张显卡运行游戏。"
+"menu.item.VICTORY_ADAPTER.about.1" = "自动让 Windows 和游戏自行选择。"
+"menu.item.VICTORY_ADAPTER.about.2" = ""
+
+# 19. 主机
+"menu.item.VICTORY_MENU_CONSOLE.label" = "主机"
+"menu.item.VICTORY_MENU_CONSOLE.value.series-x" = "Series X"
+"menu.item.VICTORY_MENU_CONSOLE.value.series-s" = "Series S（更快）"
+"menu.item.VICTORY_MENU_CONSOLE.about.0" = "选择游戏模拟哪台主机。Series X：细节更多、"
+"menu.item.VICTORY_MENU_CONSOLE.about.1" = "分辨率更高。Series S：细节更少、分辨率更低，"
+"menu.item.VICTORY_MENU_CONSOLE.about.2" = "在较低显卡上更快。"
+
+# 20. Series X 画面
+"menu.item.VICTORY_MENU_RES.label" = "Series X 画面"
+"menu.item.VICTORY_MENU_RES.value.1440" = "2560×1440"
+"menu.item.VICTORY_MENU_RES.value.1080to1440" = "1080P 转 1440P"
+"menu.item.VICTORY_MENU_RES.value.4k" = "3840×2160"
+"menu.item.VICTORY_MENU_RES.about.0" = "作为 Series X 时的渲染分辨率。越低越快。"
+"menu.item.VICTORY_MENU_RES.about.1" = "1080P 转 1440P：以 1080P 渲染，再显示为 1440P。"
+"menu.item.VICTORY_MENU_RES.about.2" = ""
+
+# 21. Series S 画面
+"menu.item.VICTORY_MENU_S_RES.label" = "Series S 画面"
+"menu.item.VICTORY_MENU_S_RES.value.720" = "1280×720（游戏默认）"
+"menu.item.VICTORY_MENU_S_RES.value.626" = "1113×626"
+"menu.item.VICTORY_MENU_S_RES.value.540" = "960×540"
+"menu.item.VICTORY_MENU_S_RES.value.360" = "640×360（最快）"
+"menu.item.VICTORY_MENU_S_RES.about.0" = "游戏的渲染分辨率，画面输出为 1920×1080。"
+"menu.item.VICTORY_MENU_S_RES.about.1" = "非 720 需 DLSS：720 质量、626 平衡、540 性能、"
+"menu.item.VICTORY_MENU_S_RES.about.2" = "360 超级性能。无 DLAA：会导致游戏停止。"
+
+# 22. DLSS 模型
+"menu.item.VICTORY_DLSS_PRESET.label" = "DLSS 模型"
+"menu.item.VICTORY_DLSS_PRESET.value.empty" = "默认"
+"menu.item.VICTORY_DLSS_PRESET.value.auto" = "自动（按模式）"
+"menu.item.VICTORY_DLSS_PRESET.value.k" = "K"
+"menu.item.VICTORY_DLSS_PRESET.value.j" = "J"
+"menu.item.VICTORY_DLSS_PRESET.value.m" = "M"
+"menu.item.VICTORY_DLSS_PRESET.value.l" = "L"
+"menu.item.VICTORY_DLSS_PRESET.about.0" = "负责放大的 DLSS 模型。默认：游戏自带的"
+"menu.item.VICTORY_DLSS_PRESET.about.1" = "模型。自动：NVIDIA 针对 DLSS 模式推荐的。"
+"menu.item.VICTORY_DLSS_PRESET.about.2" = "也可自行选择。"
+
+# 23. 光线估计
+"menu.item.VICTORY_AMBIENT.label" = "光线估计"
+"menu.item.VICTORY_AMBIENT.value.0.8" = "0.8"
+"menu.item.VICTORY_AMBIENT.value.1" = "1"
+"menu.item.VICTORY_AMBIENT.value.0.5" = "0.5"
+"menu.item.VICTORY_AMBIENT.value.empty" = "关闭"
+"menu.item.VICTORY_AMBIENT.about.0" = "在无光线追踪时为游戏打光的位置提供"
+"menu.item.VICTORY_AMBIENT.about.1" = "模拟光照。数值越高阴影处越亮。"
+"menu.item.VICTORY_AMBIENT.about.2" = "关闭：无模拟光，房间和阴影更暗。"
+
+# 24. 灰色阴影提升
+"menu.item.VICTORY_SHADOW_LIFT.label" = "灰色阴影提升"
+"menu.item.VICTORY_SHADOW_LIFT.value.0" = "0%（关闭）"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.03" = "10%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.06" = "20%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.09" = "30%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.12" = "40%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.15" = "50%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.18" = "60%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.21" = "70%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.24" = "80%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.27" = "90%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.3" = "100%（最高）"
+"menu.item.VICTORY_SHADOW_LIFT.about.0" = "在界面之前提亮画面中的暗部像素。"
+"menu.item.VICTORY_SHADOW_LIFT.about.1" = "0% 为关闭，100% 为最高灰色提升。"
+"menu.item.VICTORY_SHADOW_LIFT.about.2" = "即时生效，保存无需重启。"
+
+# 25. 中性探测光
+"menu.item.VICTORY_PROBE_NEUTRAL.label" = "中性探测光"
+"menu.item.VICTORY_PROBE_NEUTRAL.value.0" = "关闭"
+"menu.item.VICTORY_PROBE_NEUTRAL.value.0.3" = "开启"
+"menu.item.VICTORY_PROBE_NEUTRAL.about.0" = "开启：在光线估计缺失处使用纯灰色光，"
+"menu.item.VICTORY_PROBE_NEUTRAL.about.1" = "而非有色偏色。开启光线追踪或关闭光线"
+"menu.item.VICTORY_PROBE_NEUTRAL.about.2" = "估计时无效。"
+
+# 26. 反射估计
+"menu.item.VICTORY_AMBIENT_SPECULAR.label" = "反射估计"
+"menu.item.VICTORY_AMBIENT_SPECULAR.value.empty" = "关闭"
+"menu.item.VICTORY_AMBIENT_SPECULAR.value.1" = "开启"
+"menu.item.VICTORY_AMBIENT_SPECULAR.about.0" = "开启：为反射提供模拟内容，"
+"menu.item.VICTORY_AMBIENT_SPECULAR.about.1" = "代替天空。可能出现怪异颜色：反射"
+"menu.item.VICTORY_AMBIENT_SPECULAR.about.2" = "异常时请关闭。"
+
+# 27. 雾浓度上限
+"menu.item.VICTORY_AMBIENT_AIR.label" = "雾浓度上限"
+"menu.item.VICTORY_AMBIENT_AIR.value.empty" = "无"
+"menu.item.VICTORY_AMBIENT_AIR.value.1" = "1"
+"menu.item.VICTORY_AMBIENT_AIR.value.1.5" = "1.5"
+"menu.item.VICTORY_AMBIENT_AIR.value.2" = "2"
+"menu.item.VICTORY_AMBIENT_AIR.about.0" = "雾和阴霾可达到的最大亮度。调低可避免"
+"menu.item.VICTORY_AMBIENT_AIR.about.1" = "雾过亮。无：按游戏默认处理。"
+"menu.item.VICTORY_AMBIENT_AIR.about.2" = ""
+
+# 28. 光线追踪
+"menu.item.VICTORY_BVH_BUILDER.label" = "光线追踪"
+"menu.item.VICTORY_BVH_BUILDER.value.empty" = "关闭"
+"menu.item.VICTORY_BVH_BUILDER.value.1" = "开启"
+"menu.item.VICTORY_BVH_BUILDER.about.0" = "游戏的光线追踪：光照、阴影、反射。"
+"menu.item.VICTORY_BVH_BUILDER.about.1" = "画质最佳但更慢，且需要更多显存。"
+"menu.item.VICTORY_BVH_BUILDER.about.2" = "关闭：由光线估计代替。"
+
+# 29. 硬件光线追踪
+"menu.item.VICTORY_HW_RT.label" = "硬件光线追踪"
+"menu.item.VICTORY_HW_RT.value.empty" = "关闭"
+"menu.item.VICTORY_HW_RT.value.1" = "开启"
+"menu.item.VICTORY_HW_RT.about.0" = "在显卡的光线追踪核心上运行游戏光线。"
+"menu.item.VICTORY_HW_RT.about.1" = "试验性功能：替代光线追踪，而非并用。"
+"menu.item.VICTORY_HW_RT.about.2" = "光线追踪着色器会重新转译。"
+
+# 30. 水面光照
+"menu.item.VICTORY_WATER_LIGHT.label" = "水面光照"
+"menu.item.VICTORY_WATER_LIGHT.value.empty" = "关闭"
+"menu.item.VICTORY_WATER_LIGHT.value.1" = "开启"
+"menu.item.VICTORY_WATER_LIGHT.about.0" = "开启：水面获得其自身深度的光照。关闭："
+"menu.item.VICTORY_WATER_LIGHT.about.1" = "水面更暗、更偏蓝，速度略快。"
+"menu.item.VICTORY_WATER_LIGHT.about.2" = ""
+
+# 31. 面部重定位与热浪
+"menu.item.VICTORY_LEAVE_OUT.label" = "面部重定位与热浪"
+"menu.item.VICTORY_LEAVE_OUT.value.empty" = "运行（更慢、有涂抹）"
+"menu.item.VICTORY_LEAVE_OUT.value.02384a60fda6f2d0,731a39171b568298" = "跳过"
+"menu.item.VICTORY_LEAVE_OUT.about.0" = "跳过：游戏的两个步骤被略过，即面部"
+"menu.item.VICTORY_LEAVE_OUT.about.1" = "重定位和热浪。速度更快，且它们在某些"
+"menu.item.VICTORY_LEAVE_OUT.about.2" = "显卡上会破坏画面。运行：两者都执行。"
+
+# 32. 早期深度测试
+"menu.item.VICTORY_EARLY_DEPTH.label" = "早期深度测试"
+"menu.item.VICTORY_EARLY_DEPTH.value.empty" = "关闭"
+"menu.item.VICTORY_EARLY_DEPTH.value.1" = "开启"
+"menu.item.VICTORY_EARLY_DEPTH.about.0" = "开启：被遮挡的像素在着色前就丢弃，"
+"menu.item.VICTORY_EARLY_DEPTH.about.1" = "与主机一致，速度更快。关闭仅用于"
+"menu.item.VICTORY_EARLY_DEPTH.about.2" = "测试。"
+
+# 33. 跳过大尺寸回拷
+"menu.item.VICTORY_WC_NO_BACK.label" = "跳过大尺寸回拷"
+"menu.item.VICTORY_WC_NO_BACK.value.empty" = "关闭"
+"menu.item.VICTORY_WC_NO_BACK.value.1" = "开启"
+"menu.item.VICTORY_WC_NO_BACK.about.0" = "开启：着色器写入大缓冲区的内容留在"
+"menu.item.VICTORY_WC_NO_BACK.about.1" = "显卡上，不每帧回读，速度更快。"
+"menu.item.VICTORY_WC_NO_BACK.about.2" = "关闭仅用于测试画面缺失。"
+
+# 34. 软视图（无切换卡顿）
+"menu.item.VICTORY_SOFT_VIEWS.label" = "软视图（无切换卡顿）"
+"menu.item.VICTORY_SOFT_VIEWS.value.empty" = "关闭"
+"menu.item.VICTORY_SOFT_VIEWS.value.copies" = "开启"
+"menu.item.VICTORY_SOFT_VIEWS.about.0" = "开启：游戏映射两次的内存保留为副本，"
+"menu.item.VICTORY_SOFT_VIEWS.about.1" = "而非 Windows 视图，避免切换时卡死。"
+"menu.item.VICTORY_SOFT_VIEWS.about.2" = ""
+
+# 35. 纹理不等待
+"menu.item.VICTORY_TEXTURE_NO_WAIT.label" = "纹理不等待"
+"menu.item.VICTORY_TEXTURE_NO_WAIT.value.empty" = "关闭"
+"menu.item.VICTORY_TEXTURE_NO_WAIT.value.1" = "开启"
+"menu.item.VICTORY_TEXTURE_NO_WAIT.about.0" = "开启：仍在加载的纹理用现有内容显示，"
+"menu.item.VICTORY_TEXTURE_NO_WAIT.about.1" = "不等待。卡顿更少，但短时间内纹理模糊。"
+"menu.item.VICTORY_TEXTURE_NO_WAIT.about.2" = ""
+
+# 36. 重绘纹理
+"menu.item.VICTORY_PAINTED_EVERY.label" = "重绘纹理"
+"menu.item.VICTORY_PAINTED_EVERY.value.empty" = "关闭"
+"menu.item.VICTORY_PAINTED_EVERY.value.1" = "每帧"
+"menu.item.VICTORY_PAINTED_EVERY.value.4" = "每 4 帧"
+"menu.item.VICTORY_PAINTED_EVERY.about.0" = "游戏未声明而重绘的纹理按此频率"
+"menu.item.VICTORY_PAINTED_EVERY.about.1" = "检查。越频繁越快显示变化，但更耗时。"
+"menu.item.VICTORY_PAINTED_EVERY.about.2" = "关闭：按常规检查。"
+
+# 37. 中继（速度、三角形）
+"menu.item.VICTORY_RELAY.label" = "中继（速度、三角形）"
+"menu.item.VICTORY_RELAY.value.0" = "0 关闭"
+"menu.item.VICTORY_RELAY.value.1" = "1"
+"menu.item.VICTORY_RELAY.value.2" = "2"
+"menu.item.VICTORY_RELAY.about.0" = "从我们的线程把游戏绘制指令发送到显卡。"
+"menu.item.VICTORY_RELAY.about.1" = "阶段越高越快，但某些电脑可能出现破损"
+"menu.item.VICTORY_RELAY.about.2" = "三角形：出现时请调低。"
+
+# 38. 显卡步骤
+"menu.item.VICTORY_CARD_STEPS.label" = "显卡步骤"
+"menu.item.VICTORY_CARD_STEPS.value.0" = "0 关闭"
+"menu.item.VICTORY_CARD_STEPS.value.1" = "1"
+"menu.item.VICTORY_CARD_STEPS.value.2" = "2"
+"menu.item.VICTORY_CARD_STEPS.about.0" = "在 CPU 上等待显卡的步骤按顺序在显卡"
+"menu.item.VICTORY_CARD_STEPS.about.1" = "上完成。阶段越高越快：画面破损时"
+"menu.item.VICTORY_CARD_STEPS.about.2" = "请调低。"
+
+# 39. 放置拷贝后常量
+"menu.item.VICTORY_PLACED_FILLS.label" = "放置拷贝后常量"
+"menu.item.VICTORY_PLACED_FILLS.value.empty" = "关闭"
+"menu.item.VICTORY_PLACED_FILLS.value.1" = "开启"
+"menu.item.VICTORY_PLACED_FILLS.about.0" = "开启：读取刚写入拷贝的填充直接从显卡"
+"menu.item.VICTORY_PLACED_FILLS.about.1" = "获取，无需等待。某些电脑上更快。"
+"menu.item.VICTORY_PLACED_FILLS.about.2" = ""
+
+# 40. 窄 GPU 屏障
+"menu.item.VICTORY_NARROW_BARRIERS.label" = "窄 GPU 屏障"
+"menu.item.VICTORY_NARROW_BARRIERS.value.empty" = "关闭"
+"menu.item.VICTORY_NARROW_BARRIERS.value.1" = "开启"
+"menu.item.VICTORY_NARROW_BARRIERS.about.0" = "开启：GPU 工作之间的等待只覆盖实际"
+"menu.item.VICTORY_NARROW_BARRIERS.about.1" = "使用的部分，而非全部，可能更快。"
+"menu.item.VICTORY_NARROW_BARRIERS.about.2" = "试验：画面破损时请关闭。"
+
+# 41. 间接批次
+"menu.item.VICTORY_INDIRECT_BATCH.label" = "间接批次"
+"menu.item.VICTORY_INDIRECT_BATCH.value.0" = "0 关闭"
+"menu.item.VICTORY_INDIRECT_BATCH.value.1" = "1"
+"menu.item.VICTORY_INDIRECT_BATCH.value.2" = "2"
+"menu.item.VICTORY_INDIRECT_BATCH.about.0" = "让显卡计算的绘制按批次发送。"
+"menu.item.VICTORY_INDIRECT_BATCH.about.1" = "阶段越高批次越多、越快。部分画面"
+"menu.item.VICTORY_INDIRECT_BATCH.about.2" = "缺失时请调低。"
+
+# 42. 显卡比较起始 (KB)
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.label" = "显卡比较起始 (KB)"
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.value.64" = "64"
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.value.1024" = "1024"
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.about.0" = "在显卡而非 CPU 上检查变化的最小游戏"
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.about.1" = "缓冲区。64 可在显卡检查更多：CPU"
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.about.2" = "耗时更少，显存占用更多。"
+
+# 43. 常量堆就地
+"menu.item.VICTORY_PORT_CONSTANTS.label" = "常量堆就地"
+"menu.item.VICTORY_PORT_CONSTANTS.value.empty" = "关闭"
+"menu.item.VICTORY_PORT_CONSTANTS.value.1" = "开启"
+"menu.item.VICTORY_PORT_CONSTANTS.about.0" = "开启：游戏的小型图形堆就地保留在显存"
+"menu.item.VICTORY_PORT_CONSTANTS.about.1" = "中，而非副本。试验：画面破损时关闭。"
+"menu.item.VICTORY_PORT_CONSTANTS.about.2" = ""
+
+# 44. 精简列表
+"menu.item.VICTORY_THIN.label" = "精简列表"
+"menu.item.VICTORY_THIN.value.empty" = "关闭"
+"menu.item.VICTORY_THIN.value.1" = "开启"
+"menu.item.VICTORY_THIN.about.0" = "开启：游戏的绘制调用在我们的线程上"
+"menu.item.VICTORY_THIN.about.1" = "记录，通常更快。帧生成需要它，"
+"menu.item.VICTORY_THIN.about.2" = "或异步提交。"
+
+# 45. 合并部分
+"menu.item.VICTORY_JOIN_PARTS.label" = "合并部分"
+"menu.item.VICTORY_JOIN_PARTS.value.empty" = "1（关闭）"
+"menu.item.VICTORY_JOIN_PARTS.value.8" = "8"
+"menu.item.VICTORY_JOIN_PARTS.about.0" = "游戏工作分成多少部分作为一个整体发送"
+"menu.item.VICTORY_JOIN_PARTS.about.1" = "到显卡。8 发送更少、更大的块：CPU 耗时更少。"
+"menu.item.VICTORY_JOIN_PARTS.about.2" = ""
+
+# 46. 异步提交
+"menu.item.VICTORY_ASYNC_SUBMIT.label" = "异步提交（无精简列表时帧生成）"
+"menu.item.VICTORY_ASYNC_SUBMIT.value.empty" = "关闭"
+"menu.item.VICTORY_ASYNC_SUBMIT.value.1" = "开启"
+"menu.item.VICTORY_ASYNC_SUBMIT.about.0" = "开启：显卡工作从我们的线程按顺序"
+"menu.item.VICTORY_ASYNC_SUBMIT.about.1" = "发送。让帧生成在关闭精简列表时也能运行。"
+"menu.item.VICTORY_ASYNC_SUBMIT.about.2" = ""
+
+# ════════════════════════════════════════════════════════════════
+# 底部动作按钮
+# ════════════════════════════════════════════════════════════════
+"menu.action.0.label" = "预载着色器（重启游戏）"
+"menu.action.1.label" = "清除着色器缓存（重启游戏）"
+"menu.action.2.label" = "全部重置为游玩默认"
+"menu.action.3.label" = "导出存档（到游戏文件夹的 Saves）"
+"menu.action.4.label" = "导入存档（从 Saves 选择）"
+"menu.action.5.label" = "关闭"
+"menu.action.6.label" = "保存并关闭游戏"
+"menu.action.7.label" = "保存并立即重启"
+"menu.action.8.label" = "保存供下次启动"
+
+# 动作说明块
+"menu.action.preload.about.0" = "提前生成所有着色器，然后重新启动游戏。"
+"menu.action.preload.about.1" = "需要一些时间：可能很长，取决于硬件。"
+"menu.action.preload.about.2" = "本构建的后续更新可能需要重新预载。"
+"menu.action.clear.about.0" = "删除目前生成的着色器和管线并重启。"
+"menu.action.clear.about.1" = "之后首次启动可能缺失部分画面："
+"menu.action.clear.about.2" = "再启动一次，或预载着色器。存档保留。"
+"menu.action.export.about.0" = "在游戏主程序所在文件夹的 Saves 中"
+"menu.action.export.about.1" = "把你的存档打包成 zip。发送该 zip 即可分享。"
+"menu.action.export.about.2" = "你的存档保持不变，游戏设置不含在内。"
+"menu.action.import.about.0" = "把存档 zip 放入游戏主程序文件夹的 Saves，"
+"menu.action.import.about.1" = "然后在此按回车并从列表中选择。"
+"menu.action.import.about.2" = "你的游戏设置会保留。"
+"menu.action.save_restart.about.0" = "保存这些设置并带着它们重新启动游戏。"
+"menu.action.save_restart.about.1" = "自上次游戏存档以来的进度会丢失。"
+"menu.action.save_restart.about.2" = ""
+"menu.action.save_next.about.0" = "为下次启动保存这些设置。每个更改"
+"menu.action.save_next.about.1" = "在你做出时也会保存：此项仅作确认。"
+"menu.action.save_next.about.2" = ""
+"menu.action.save_quit.about.0" = "保存这些设置并关闭游戏。"
+"menu.action.save_quit.about.1" = "自上次游戏存档以来的进度会丢失。"
+"menu.action.save_quit.about.2" = ""
+"menu.action.reset.about.0" = "删除你保存的设置：下次启动恢复启动器"
+"menu.action.reset.about.1" = "默认值。你的游戏存档会保留。"
+"menu.action.reset.about.2" = ""
+"menu.action.close.about.0" = "关闭此菜单。更改在你做出时即保存。"
+"menu.action.close.about.1" = ""
+"menu.action.close.about.2" = ""
+
+# ════════════════════════════════════════════════════════════════
+# 导入存档选择子界面
+# ════════════════════════════════════════════════════════════════
+"menu.pick.title" = "导入存档"
+"menu.pick.hint.kb" = "ESC：返回"
+"menu.pick.hint.pad" = "ESC / B：返回"
+"menu.pick.help.kb" = "上/下选择   两次回车导入"
+"menu.pick.help.pad" = "上/下选择   回车或 A 两次以导入"
+"menu.pick.none" = "暂无：请把存档 zip 放入游戏文件夹的 Saves"
+"menu.pick.back" = "返回设置"
+"menu.pick.count" = "Saves 中有 {n} 个"
+"menu.pick.about.0" = "Saves 中的存档 zip，最新的在前。"
+"menu.pick.about.1" = "按两次回车：游戏带着所选存档重启。"
+"menu.pick.about.2" = "你的旧存档会先打包进 Saves，因此保留。"
+
+# ════════════════════════════════════════════════════════════════
+# 按键绑定子界面
+# ════════════════════════════════════════════════════════════════
+"menu.bind.title" = "按键绑定"
+"menu.bind.hint" = "ESC：返回"
+"menu.bind.help" = "上/下选择   回车，然后按一个键或鼠标键"
+"menu.bind.back" = "返回设置"
+"menu.bind.immediate" = "已立即保存到 BINDINGS.INI"
+"menu.bind.off" = "请先开启鼠标和键盘并重启"
+"menu.bind.save_failed" = "无法保存 BINDINGS.INI"
+"menu.bind.about.0" = "按下的按键或鼠标键会替换该行的按键。"
+"menu.bind.about.1" = "ESC 取消。左/右可更改灵敏度。"
+"menu.bind.about.2" = "保存到 BINDINGS.INI 并立即生效。"
+"menu.bind.row.MoveUp.label" = "前进"
+"menu.bind.row.MoveDown.label" = "后退"
+"menu.bind.row.MoveLeft.label" = "左移"
+"menu.bind.row.MoveRight.label" = "右移"
+"menu.bind.row.RT.label" = "RT（射击、油门）"
+"menu.bind.row.LT.label" = "LT（瞄准、刹车）"
+"menu.bind.row.A.label" = "A（确认）"
+"menu.bind.row.B.label" = "B（返回）"
+"menu.bind.row.X.label" = "X"
+"menu.bind.row.Y.label" = "Y（上车或下车）"
+"menu.bind.row.LB.label" = "LB"
+"menu.bind.row.RB.label" = "RB"
+"menu.bind.row.LS.label" = "左摇杆按下"
+"menu.bind.row.RS.label" = "右摇杆按下"
+"menu.bind.row.Menu.label" = "菜单"
+"menu.bind.row.View.label" = "视图"
+"menu.bind.row.DpadUp.label" = "十字键上"
+"menu.bind.row.DpadDown.label" = "十字键下"
+"menu.bind.row.DpadLeft.label" = "十字键左"
+"menu.bind.row.DpadRight.label" = "十字键右"
+"menu.bind.row.Sensitivity.label" = "鼠标灵敏度"
+
+# ════════════════════════════════════════════════════════════════
+# 状态提示
+# ════════════════════════════════════════════════════════════════
+"menu.note.framegen_restart" = "需重启才能启用帧生成"
+"menu.note.no_folder" = "无设置文件目录"
+"menu.note.saved_next" = "已保存，下次启动生效"
+"menu.note.saved_launcher" = "已保存，由 victory.exe 启动游戏时生效"
+"menu.note.save_failed" = "无法保存设置文件"
+"menu.note.relaunch_yourself" = "已保存，请自行重新启动启动器"
+"menu.note.restart_failed" = "已保存，但重启失败"
+"menu.note.warmup_mark" = "已预热，但标记写入失败：本次运行继续"
+"menu.note.save_folders_unknown" = "本次启动未知存档目录"
+"menu.note.exported" = "已导出到 Saves：{name}.ZIP"
+"menu.note.nothing_to_export" = "无可导出内容：游戏尚未存档"
+"menu.note.export_failed" = "导出失败：游戏目录不可写"
+"menu.note.no_save_to_import" = "无存档可导入：请先在 Saves 放入存档"
+"menu.note.import_no_save" = "导入失败：该 zip 内无存档"
+"menu.note.import_bad_zip" = "导入失败：该 zip 已损坏或不是存档"
+"menu.note.import_restart_failed" = "已导入，但重启失败：请立即关闭游戏"
+"menu.note.reset_done" = "已重置，下次启动使用游玩默认"
+"menu.note.saved_on_now" = "已保存，现已开启"
+"menu.note.sensitivity" = "鼠标灵敏度：{v}"
+"menu.note.press_key" = "请按一个键或鼠标键：{label}"
+"menu.note.language_saved" = "语言已保存，现已生效"
+"menu.note.language_save_failed" = "语言已切换，但保存失败：{error}"
+"menu.note.language_cannot_switch" = "语言无法切换"
+
+# 页脚
+"menu.footer.changed" = "* = 已更改（自动保存，非即时项下次启动生效）"
+
+# ════════════════════════════════════════════════════════════════
+# 统计面板 (F3)
+# ════════════════════════════════════════════════════════════════
+
+# 面板通用词
+"panel.common.off" = "关闭"
+"panel.common.on" = "开启"
+"panel.common.wait" = "等待"
+"panel.common.2x_on" = "2 倍开启"
+"panel.common.off_p" = "关闭 {p}P"
+
+# 统计行标签
+"panel.stat.fps" = "帧率"
+"panel.stat.frame" = "帧"
+"panel.stat.longest" = "最长"
+"panel.stat.fg" = "帧生成"
+"panel.stat.fsr3" = "FSR3"
+"panel.stat.dlss" = "DLSS"
+"panel.stat.rt" = "光追"
+"panel.stat.draws" = "绘制"
+"panel.stat.dropped" = "已丢弃"
+"panel.stat.submit_busy" = "提交占用"
+"panel.stat.waits_gpu" = "等待显卡"
+"panel.stat.gpu_busy" = "显卡占用"
+"panel.stat.copy_back" = "回拷"
+"panel.stat.ram" = "内存"
+"panel.stat.free_ram" = "空闲内存"
+"panel.stat.vram" = "显存"
+"panel.stat.shared" = "共享"
+"panel.stat.cpu" = "CPU"
+"panel.stat.commit_left" = "剩余提交"
+"panel.stat.this_panel" = "本面板"
+
+# 迷你图标签
+"panel.graph.fps" = "帧率"
+"panel.graph.cpu" = "CPU"
+"panel.graph.ram" = "内存"
+"panel.graph.vram" = "显存"
+
+# 首次启动页脚
+"panel.first_start.0" = "新构建首次启动时显示 1 分钟，说明游戏"
+"panel.first_start.1" = "正在做什么。保持开启：F2，或 F1 > 限制帧率的因素（F2）"
+
+# 顾问标题
+"panel.advice.head" = "{fps} 帧率（每帧 {ms} 毫秒）"
+
+# 显卡帮助行
+"panel.advice.gpu_help_rays" = "在 F1 关闭光线追踪，或选择更低的 DLSS 模式"
+"panel.advice.gpu_help_dlss" = "在 F1 把 DLSS 设为平衡或性能"
+"panel.advice.gpu_help_framegen" = "在 F1 开启帧生成"
+"panel.advice.gpu_help_resolution" = "选择更低的 DLSS 模式或更小的分辨率"
+
+# 显卡完全占满
+"panel.advice.gpu_busy" = "限制：显卡已完全占满（每 {ms} 毫秒中占用 {gpu}）"
+"panel.advice.gpu_busy_also" = "另外：显卡已完全占满（每 {ms} 毫秒中占用 {gpu}）"
+
+# 着色器编译中
+"panel.advice.shaders_compiling" = "限制：仍有 {n} 个着色器在编译（卡顿、物体缺失）"
+"panel.advice.shaders_help" = "请等待，它会自行完成。游玩前先运行预载"
+
+# 帧率上限
+"panel.advice.fps_cap" = "限制：帧率上限（{fps} 帧率）"
+"panel.advice.fps_cap_help" = "在 F1 提高帧率上限"
+
+# CPU 限制
+"panel.advice.cpu_limit" = "限制：你的 CPU（每 {ms} 毫秒中显卡等待 {idle}）"
+"panel.advice.cpu_help_framegen" = "在 F1 开启帧生成。降低画质无效"
+"panel.advice.cpu_help_bg" = "关闭后台应用。降低画质无效"
+
+# 显存已满
+"panel.advice.vram_full" = "另外：显存已满（{budget} GB 中已用 {vram}）"
+"panel.advice.vram_help" = "更低的 DLSS 模式，或关闭占用显卡的应用"
+
+# 绘制被跳过
+"panel.advice.draws_skipped" = "注意：{n} 个绘制被跳过，其着色器尚无法转译"
+"panel.advice.draws_help" = "无需你处理，后续构建会修复"
+
+# 元数据放在文件末尾：表头之后的键才会归入该表，避免给业务键加上 _meta 前缀。
+[_meta]
+language_name = "简体中文"

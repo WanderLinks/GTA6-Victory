@@ -14,6 +14,17 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindow
 use super::font::{Canvas, Rgb, bpp, theme};
 use super::{Host, HostList, transition};
 
+/// Translates `key`, falling back to the English `en` when no entry exists.
+fn mt(key: &str, en: &str) -> String {
+    victory_i18n::t_or(key, en)
+}
+
+/// Translates a stats-row label, keyed by a stable short name.
+fn stat_label(name: &str, en: &str) -> String {
+    mt(&format!("panel.stat.{name}"), en)
+}
+
+
 const EVERY: Duration = Duration::from_millis(500);
 const UPLOADS: usize = 4;
 const GRAPHS: usize = 4;
@@ -101,7 +112,7 @@ fn box_size(kind: Kind, pct: u32) -> (u32, u32) {
 
 #[derive(Clone)]
 enum StatRow {
-    Metric { label: &'static str, value: String, color: Rgb, bold: bool, small: bool },
+    Metric { label: String, value: String, color: Rgb, bold: bool, small: bool },
     Divider,
 }
 
@@ -198,59 +209,71 @@ fn build_rows(c: &[f64; COUNTERS], ms: f64, worst: f64, cost: f64, pc: Pc, outpu
     let idle = (c[1] / 1e3).min(ms);
     let fps = 1e3 / ms.max(0.001);
     let (fg_lbl, fg_val, fg_col) = match crate::streamline::framegen_reading() {
-        crate::streamline::FramegenReading::Off => ("FG", "OFF".to_owned(), theme::MUTED),
-        crate::streamline::FramegenReading::Dlss(None) => ("FG", "WAIT".to_owned(), theme::AMBER),
+        crate::streamline::FramegenReading::Off => (
+            stat_label("fg", "FG"),
+            mt("panel.common.off", "OFF"),
+            theme::MUTED,
+        ),
+        crate::streamline::FramegenReading::Dlss(None) => (
+            stat_label("fg", "FG"),
+            mt("panel.common.wait", "WAIT"),
+            theme::AMBER,
+        ),
         crate::streamline::FramegenReading::Dlss(Some(per)) => {
-            let lbl = match per {
-                2 => "FG 2X",
-                3 => "FG 3X",
-                4 => "FG 4X",
-                5 => "FG 5X",
-                6 => "FG 6X",
-                _ => "FG",
-            };
+            let lbl = format!("{} {per}X", stat_label("fg", "FG"));
             (lbl, format!("{:.1} FPS", fps * f64::from(per)), theme::MINT)
         }
-        crate::streamline::FramegenReading::Fsr => ("FSR3", "2X ON".to_owned(), theme::MINT),
+        crate::streamline::FramegenReading::Fsr => (
+            stat_label("fsr3", "FSR3"),
+            mt("panel.common.2x_on", "2X ON"),
+            theme::MINT,
+        ),
     };
     let dlss_val = match crate::streamline::upscaled_lately() {
         Some((mode, _, _, Some(preset))) => format!("{} ({preset})", mode.to_ascii_uppercase()),
         Some((mode, _, _, None)) => mode.to_ascii_uppercase(),
-        None => format!("OFF {}P", output.1),
+        None => {
+            let p = output.1.to_string();
+            victory_i18n::t_args_or(
+                "panel.common.off_p",
+                &[("p", p.as_str())],
+                "OFF {p}P",
+            )
+        },
     };
     let (rt_val, rt_col, rt_bold) = if crate::hwrt::active() {
         ("DXR".to_owned(), theme::PINK, true)
     } else if std::env::var_os("VICTORY_BVH_BUILDER").is_some_and(|v| v == "1") {
-        ("ON".to_owned(), theme::PINK, true)
+        (mt("panel.common.on", "ON"), theme::PINK, true)
     } else {
-        ("OFF".to_owned(), theme::MUTED, false)
+        (mt("panel.common.off", "OFF"), theme::MUTED, false)
     };
     let vram_col = if budget > 0 && (used as f64 / budget as f64) > 0.85 { theme::CORAL } else { theme::TEXT };
     let drop_col = if c[8] >= 1.0 { theme::CORAL } else { theme::MINT };
     let free_col = if pc.free < (3u64 << 30) { theme::AMBER } else { theme::TEXT };
 
     vec![
-        StatRow::Metric { label: "FPS", value: format!("{fps:.1}"), color: theme::CYAN, bold: true, small: false },
-        StatRow::Metric { label: "FRAME", value: format!("{ms:.1} ms"), color: theme::TEXT, bold: false, small: false },
-        StatRow::Metric { label: "LONGEST", value: format!("{worst:.0} ms"), color: theme::MUTED, bold: false, small: false },
+        StatRow::Metric { label: stat_label("fps", "FPS"), value: format!("{fps:.1}"), color: theme::CYAN, bold: true, small: false },
+        StatRow::Metric { label: stat_label("frame", "FRAME"), value: format!("{ms:.1} ms"), color: theme::TEXT, bold: false, small: false },
+        StatRow::Metric { label: stat_label("longest", "LONGEST"), value: format!("{worst:.0} ms"), color: theme::MUTED, bold: false, small: false },
         StatRow::Metric { label: fg_lbl, value: fg_val, color: fg_col, bold: true, small: false },
-        StatRow::Metric { label: "DLSS", value: dlss_val, color: theme::CYAN, bold: false, small: false },
-        StatRow::Metric { label: "RT", value: rt_val, color: rt_col, bold: rt_bold, small: false },
+        StatRow::Metric { label: stat_label("dlss", "DLSS"), value: dlss_val, color: theme::CYAN, bold: false, small: false },
+        StatRow::Metric { label: stat_label("rt", "RT"), value: rt_val, color: rt_col, bold: rt_bold, small: false },
         StatRow::Divider,
-        StatRow::Metric { label: "DRAWS", value: format!("{:.0}", c[10]), color: theme::TEXT, bold: false, small: false },
-        StatRow::Metric { label: "DROPPED", value: format!("{:.0}", c[8]), color: drop_col, bold: false, small: false },
-        StatRow::Metric { label: "SUBMIT BUSY", value: format!("{:.1} ms", c[0] / 1e3), color: theme::TEXT, bold: false, small: false },
-        StatRow::Metric { label: "WAITS FOR GPU", value: format!("{:.1} ms", c[3] / 1e3), color: theme::TEXT, bold: false, small: false },
-        StatRow::Metric { label: "GPU BUSY", value: format!("{:.1} ms", ms - idle), color: theme::TEXT, bold: false, small: false },
-        StatRow::Metric { label: "COPY BACK", value: format!("{:.1} ms", c[6] / 1e3), color: theme::MUTED, bold: false, small: false },
+        StatRow::Metric { label: stat_label("draws", "DRAWS"), value: format!("{:.0}", c[10]), color: theme::TEXT, bold: false, small: false },
+        StatRow::Metric { label: stat_label("dropped", "DROPPED"), value: format!("{:.0}", c[8]), color: drop_col, bold: false, small: false },
+        StatRow::Metric { label: stat_label("submit_busy", "SUBMIT BUSY"), value: format!("{:.1} ms", c[0] / 1e3), color: theme::TEXT, bold: false, small: false },
+        StatRow::Metric { label: stat_label("waits_gpu", "WAITS FOR GPU"), value: format!("{:.1} ms", c[3] / 1e3), color: theme::TEXT, bold: false, small: false },
+        StatRow::Metric { label: stat_label("gpu_busy", "GPU BUSY"), value: format!("{:.1} ms", ms - idle), color: theme::TEXT, bold: false, small: false },
+        StatRow::Metric { label: stat_label("copy_back", "COPY BACK"), value: format!("{:.1} ms", c[6] / 1e3), color: theme::MUTED, bold: false, small: false },
         StatRow::Divider,
-        StatRow::Metric { label: "RAM", value: format!("{:.1} GB", gb(private)), color: theme::TEXT, bold: false, small: false },
-        StatRow::Metric { label: "FREE RAM", value: format!("{:.1}/{:.0}G", gb(pc.free), gb(pc.total)), color: free_col, bold: false, small: false },
-        StatRow::Metric { label: "VRAM", value: format!("{:.1}/{:.1}G", gb(used), gb(budget)), color: vram_col, bold: false, small: false },
-        StatRow::Metric { label: "SHARED", value: format!("{:.1} GB", gb(shared)), color: theme::MUTED, bold: false, small: false },
-        StatRow::Metric { label: "CPU", value: format!("{:.0}% / {:.0}%", pc.cpu_game, pc.cpu_pc), color: theme::TEXT, bold: false, small: false },
-        StatRow::Metric { label: "COMMIT LEFT", value: format!("{:.1} GB", gb(pc.commit_left)), color: theme::MUTED, bold: false, small: true },
-        StatRow::Metric { label: "THIS PANEL", value: format!("{cost:.0} us"), color: theme::MUTED, bold: false, small: true },
+        StatRow::Metric { label: stat_label("ram", "RAM"), value: format!("{:.1} GB", gb(private)), color: theme::TEXT, bold: false, small: false },
+        StatRow::Metric { label: stat_label("free_ram", "FREE RAM"), value: format!("{:.1}/{:.0}G", gb(pc.free), gb(pc.total)), color: free_col, bold: false, small: false },
+        StatRow::Metric { label: stat_label("vram", "VRAM"), value: format!("{:.1}/{:.1}G", gb(used), gb(budget)), color: vram_col, bold: false, small: false },
+        StatRow::Metric { label: stat_label("shared", "SHARED"), value: format!("{:.1} GB", gb(shared)), color: theme::MUTED, bold: false, small: false },
+        StatRow::Metric { label: stat_label("cpu", "CPU"), value: format!("{:.0}% / {:.0}%", pc.cpu_game, pc.cpu_pc), color: theme::TEXT, bold: false, small: false },
+        StatRow::Metric { label: stat_label("commit_left", "COMMIT LEFT"), value: format!("{:.1} GB", gb(pc.commit_left)), color: theme::MUTED, bold: false, small: true },
+        StatRow::Metric { label: stat_label("this_panel", "THIS PANEL"), value: format!("{cost:.0} us"), color: theme::MUTED, bold: false, small: true },
     ]
 }
 
@@ -299,7 +322,12 @@ fn render_stats(rows: &[StatRow], history: &[Vec<f32>], pct: u32, format: DXGI_F
     let gh = s(14, pct).max(10);
     let ggap = s(4, pct).max(2);
     let g_cols = [theme::CYAN, theme::PINK, theme::AMBER, theme::MINT];
-    let g_lbls = ["FPS", "CPU", "RAM", "VRAM"];
+    let g_lbls = [
+        mt("panel.graph.fps", "FPS"),
+        mt("panel.graph.cpu", "CPU"),
+        mt("panel.graph.ram", "RAM"),
+        mt("panel.graph.vram", "VRAM"),
+    ];
     let f_glbl = s(9, pct) as i32;
 
     for i in 0..GRAPHS {
@@ -323,7 +351,7 @@ fn render_stats(rows: &[StatRow], history: &[Vec<f32>], pct: u32, format: DXGI_F
                 }
             }
         }
-        c.text(gx0 as i32 + 2, gy as i32 + 1, g_lbls[i], "Consolas", f_glbl, true, theme::TEXT, 1);
+        c.text(gx0 as i32 + 2, gy as i32 + 1, &g_lbls[i], "Consolas", f_glbl, true, theme::TEXT, 1);
         gy += gh + ggap;
     }
 
@@ -353,7 +381,7 @@ fn render_notice(lines: &[String], kind: Kind, pct: u32, format: DXGI_FORMAT, pi
     c.pack(format, pitch)
 }
 
-fn render_advisor(lines: &[String], pct: u32, format: DXGI_FORMAT, pitch: usize) -> Option<(Vec<u8>, u32)> {
+fn render_advisor(lines: &[AdvisorLine], pct: u32, format: DXGI_FORMAT, pitch: usize) -> Option<(Vec<u8>, u32)> {
     let (w, max_h) = box_size(Kind::Advisor, pct);
     let mut c = Canvas::new(w, max_h)?;
     let border = (pct / 100).max(1);
@@ -373,19 +401,15 @@ fn render_advisor(lines: &[String], pct: u32, format: DXGI_FORMAT, pitch: usize)
     c.top_gradient_bar(bar_h, theme::PINK, theme::CYAN);
 
     let mut y = (bar_h + s(8, pct)) as i32;
-    for (idx, line) in lines.iter().enumerate() {
-        let (col, bold) = if idx == 0 {
-            (theme::CYAN, true)
-        } else if line.starts_with("LIMIT:") || line.starts_with("ALSO:") {
-            (theme::CORAL, true)
-        } else if line.starts_with("  TRY:") {
-            (theme::MINT, false)
-        } else if line.starts_with("NOTE:") {
-            (theme::AMBER, false)
-        } else {
-            (theme::MUTED, false)
+    for line in lines {
+        let (col, bold) = match line.kind {
+            LineKind::Head => (theme::CYAN, true),
+            LineKind::Limit => (theme::CORAL, true),
+            LineKind::Try => (theme::MINT, false),
+            LineKind::Note => (theme::AMBER, false),
+            LineKind::Plain => (theme::MUTED, false),
         };
-        c.text(pad_x, y, line, "Consolas", fh, bold, col, shadow);
+        c.text(pad_x, y, &line.text, "Consolas", fh, bold, col, shadow);
         y += step;
     }
     c.pack(format, pitch).map(|pic| (pic, draw_h))
@@ -730,57 +754,230 @@ struct Sample {
     framegen: u32,
 }
 
-fn advice(s: &Sample) -> Vec<String> {
-    let mut out = vec![format!("{:.0} FPS  ({:.1} MS PER FRAME)", s.fps, s.ms)];
-    let mut add = |what: String, help: &str| {
+/// Colour role of an advisor line, independent of the displayed text.
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum LineKind {
+    /// First summary line (cyan, bold).
+    Head,
+    /// A bottleneck / contributing-cause line (coral, bold).
+    Limit,
+    /// A suggested action (mint).
+    Try,
+    /// A note (amber).
+    Note,
+    /// Any other line, e.g. the first-start footer (muted).
+    Plain,
+}
+
+#[derive(Clone)]
+struct AdvisorLine {
+    kind: LineKind,
+    text: String,
+}
+
+impl AdvisorLine {
+    fn new(kind: LineKind, text: String) -> Self {
+        AdvisorLine { kind, text }
+    }
+}
+
+fn advice(s: &Sample) -> Vec<AdvisorLine> {
+    let head_fps = format!("{:.0}", s.fps);
+    let head_ms = format!("{:.1}", s.ms);
+    let mut out = vec![AdvisorLine::new(
+        LineKind::Head,
+        victory_i18n::t_args_or(
+            "panel.advice.head",
+            &[
+                ("fps", head_fps.as_str()),
+                ("ms", head_ms.as_str()),
+            ],
+            "{fps} FPS  ({ms} MS PER FRAME)",
+        ),
+    )];
+    let mut add = |what: AdvisorLine, help: AdvisorLine| {
         if out.len() + 2 <= ADVICE_LINES {
             out.push(what);
-            out.push(format!("  TRY: {help}"));
+            out.push(help);
         }
     };
     let capped = s.cap > 0.0 && s.fps >= s.cap * 0.95;
     let gpu = s.gpu_ms >= s.ms * 0.85 || s.wait_ms >= s.ms * 0.25;
-    let gpu_help = if s.rays {
-        "TURN OFF RAY TRACING IN F1, OR PICK A LOWER DLSS MODE"
+    let gpu_help_line = if s.rays {
+        AdvisorLine::new(
+            LineKind::Try,
+            mt(
+                "panel.advice.gpu_help_rays",
+                "TURN OFF RAY TRACING IN F1, OR PICK A LOWER DLSS MODE",
+            ),
+        )
     } else if matches!(s.dlss, Some("quality" | "dlaa") | None) {
-        "SET DLSS TO BALANCED OR PERFORMANCE IN F1"
+        AdvisorLine::new(
+            LineKind::Try,
+            mt(
+                "panel.advice.gpu_help_dlss",
+                "SET DLSS TO BALANCED OR PERFORMANCE IN F1",
+            ),
+        )
     } else if s.framegen < 2 {
-        "TURN ON FRAME GENERATION IN F1"
+        AdvisorLine::new(
+            LineKind::Try,
+            mt("panel.advice.gpu_help_framegen", "TURN ON FRAME GENERATION IN F1"),
+        )
     } else {
-        "PICK A LOWER DLSS MODE OR A SMALLER RESOLUTION"
+        AdvisorLine::new(
+            LineKind::Try,
+            mt(
+                "panel.advice.gpu_help_resolution",
+                "PICK A LOWER DLSS MODE OR A SMALLER RESOLUTION",
+            ),
+        )
     };
-    let gpu_line = |lead: &str| format!("{lead}: YOUR GPU IS FULLY BUSY ({:.0} OF EVERY {:.0} MS)", s.gpu_ms, s.ms);
+    let gpu_line = |lead: &str| -> AdvisorLine {
+        let gpu = format!("{:.0}", s.gpu_ms);
+        let ms = format!("{:.0}", s.ms);
+        let args = &[
+            ("gpu", gpu.as_str()),
+            ("ms", ms.as_str()),
+        ];
+        if lead == "ALSO" {
+            AdvisorLine::new(
+                LineKind::Limit,
+                victory_i18n::t_args_or(
+                    "panel.advice.gpu_busy_also",
+                    args,
+                    "ALSO: YOUR GPU IS FULLY BUSY ({gpu} OF EVERY {ms} MS)",
+                ),
+            )
+        } else {
+            AdvisorLine::new(
+                LineKind::Limit,
+                victory_i18n::t_args_or(
+                    "panel.advice.gpu_busy",
+                    args,
+                    "LIMIT: YOUR GPU IS FULLY BUSY ({gpu} OF EVERY {ms} MS)",
+                ),
+            )
+        }
+    };
     if s.making > 0 {
+        let making = s.making.to_string();
         add(
-            format!("LIMIT: {} SHADERS STILL COMPILING (STUTTER, MISSING OBJECTS)", s.making),
-            "WAIT, IT CLEARS BY ITSELF. RUN THE PRELOAD BEFORE PLAYING",
+            AdvisorLine::new(
+                LineKind::Limit,
+                victory_i18n::t_args_or(
+                    "panel.advice.shaders_compiling",
+                    &[("n", making.as_str())],
+                    "LIMIT: {n} SHADERS STILL COMPILING (STUTTER, MISSING OBJECTS)",
+                ),
+            ),
+            AdvisorLine::new(
+                LineKind::Try,
+                mt(
+                    "panel.advice.shaders_help",
+                    "WAIT, IT CLEARS BY ITSELF. RUN THE PRELOAD BEFORE PLAYING",
+                ),
+            ),
         );
         if gpu {
-            add(gpu_line("ALSO"), gpu_help);
+            add(gpu_line("ALSO"), gpu_help_line);
         }
     } else if capped {
-        add(format!("LIMIT: THE FRAME RATE CAP ({:.0} FPS)", s.cap), "RAISE FRAME RATE CAP IN F1");
+        let cap = format!("{:.0}", s.cap);
+        add(
+            AdvisorLine::new(
+                LineKind::Limit,
+                victory_i18n::t_args_or(
+                    "panel.advice.fps_cap",
+                    &[("fps", cap.as_str())],
+                    "LIMIT: THE FRAME RATE CAP ({fps} FPS)",
+                ),
+            ),
+            AdvisorLine::new(
+                LineKind::Try,
+                mt("panel.advice.fps_cap_help", "RAISE FRAME RATE CAP IN F1"),
+            ),
+        );
     } else if gpu {
-        add(gpu_line("LIMIT"), gpu_help);
+        add(gpu_line("LIMIT"), gpu_help_line);
     } else {
         let help = if s.framegen < 2 {
-            "TURN ON FRAME GENERATION IN F1. LOWER GRAPHICS WILL NOT HELP"
+            AdvisorLine::new(
+                LineKind::Try,
+                mt(
+                    "panel.advice.cpu_help_framegen",
+                    "TURN ON FRAME GENERATION IN F1. LOWER GRAPHICS WILL NOT HELP",
+                ),
+            )
         } else {
-            "CLOSE BACKGROUND APPS. LOWER GRAPHICS WILL NOT HELP"
+            AdvisorLine::new(
+                LineKind::Try,
+                mt(
+                    "panel.advice.cpu_help_bg",
+                    "CLOSE BACKGROUND APPS. LOWER GRAPHICS WILL NOT HELP",
+                ),
+            )
         };
         let idle = (s.ms - s.gpu_ms).max(0.0);
-        add(format!("LIMIT: YOUR CPU (THE GPU WAITS {idle:.0} OF EVERY {:.0} MS)", s.ms), help);
+        let idle_s = format!("{idle:.0}");
+        let ms_s = format!("{:.0}", s.ms);
+        add(
+            AdvisorLine::new(
+                LineKind::Limit,
+                victory_i18n::t_args_or(
+                    "panel.advice.cpu_limit",
+                    &[
+                        ("idle", idle_s.as_str()),
+                        ("ms", ms_s.as_str()),
+                    ],
+                    "LIMIT: YOUR CPU (THE GPU WAITS {idle} OF EVERY {ms} MS)",
+                ),
+            ),
+            help,
+        );
     }
     if s.budget > 0.0 && s.vram >= s.budget * 0.97 {
+        let vram_s = format!("{:.1}", s.vram);
+        let budget_s = format!("{:.1}", s.budget);
         add(
-            format!("ALSO: VIDEO MEMORY IS FULL ({:.1} OF {:.1} GB)", s.vram, s.budget),
-            "A LOWER DLSS MODE, OR CLOSE APPS THAT USE THE GPU",
+            AdvisorLine::new(
+                LineKind::Limit,
+                victory_i18n::t_args_or(
+                    "panel.advice.vram_full",
+                    &[
+                        ("vram", vram_s.as_str()),
+                        ("budget", budget_s.as_str()),
+                    ],
+                    "ALSO: VIDEO MEMORY IS FULL ({vram} OF {budget} GB)",
+                ),
+            ),
+            AdvisorLine::new(
+                LineKind::Try,
+                mt(
+                    "panel.advice.vram_help",
+                    "A LOWER DLSS MODE, OR CLOSE APPS THAT USE THE GPU",
+                ),
+            ),
         );
     }
     if s.making == 0 && s.dropped >= 1.0 {
+        let dropped_s = format!("{:.0}", s.dropped);
         add(
-            format!("NOTE: {:.0} DRAWS SKIPPED, THEIR SHADERS CANNOT BE CONVERTED YET", s.dropped),
-            "NOTHING ON YOUR SIDE. A LATER BUILD FIXES THESE",
+            AdvisorLine::new(
+                LineKind::Note,
+                victory_i18n::t_args_or(
+                    "panel.advice.draws_skipped",
+                    &[("n", dropped_s.as_str())],
+                    "NOTE: {n} DRAWS SKIPPED, THEIR SHADERS CANNOT BE CONVERTED YET",
+                ),
+            ),
+            AdvisorLine::new(
+                LineKind::Try,
+                mt(
+                    "panel.advice.draws_help",
+                    "NOTHING ON YOUR SIDE. A LATER BUILD FIXES THESE",
+                ),
+            ),
         );
     }
     out
@@ -790,7 +987,7 @@ pub(super) struct Advisor {
     since: Instant,
     frames: u32,
     before: Counters,
-    lines: Vec<String>,
+    lines: Vec<AdvisorLine>,
     changed: bool,
     buffers: Option<Buffers>,
     failed: bool,
@@ -901,7 +1098,12 @@ impl Advisor {
         if std::mem::take(&mut self.changed) {
             let mut lines = self.lines.clone();
             if self.first && !advisor_shown().load(Ordering::Relaxed) {
-                lines.extend(FIRST_START.map(str::to_owned));
+                lines.extend(FIRST_START.iter().enumerate().map(|(i, en)| {
+                    AdvisorLine::new(
+                        LineKind::Plain,
+                        mt(&format!("panel.first_start.{i}"), en),
+                    )
+                }));
             }
             if let Some((pic, draw_h)) = render_advisor(&lines, pct, format, buffers.pitch as usize) {
                 buffers.draw_h = draw_h;

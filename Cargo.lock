@@ -659,6 +659,7 @@ dependencies = [
  "victory-formats",
  "victory-game",
  "victory-hle",
+ "victory-i18n",
  "victory-loader",
  "victory-pe",
  "victory-shader",
@@ -706,6 +707,7 @@ dependencies = [
  "tempfile",
  "tracing",
  "victory-formats",
+ "victory-i18n",
  "victory-pipeline",
  "victory-shader",
  "windows",
@@ -730,6 +732,17 @@ dependencies = [
  "windows-core",
  "windows-sys",
  "zlib-rs",
+]
+
+[[package]]
+name = "victory-i18n"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "tempfile",
+ "thiserror",
+ "toml",
+ "victory-core",
 ]
 
 [[package]]

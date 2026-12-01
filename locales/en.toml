@@ -1,0 +1,653 @@
+# English locale and the reference key set.
+# Every key is quoted so dots and commas inside it stay literal.
+# A missing translation in any other locale ultimately falls back to this file.
+
+# ── Frame: title, hints and help ───────────────────────────────────
+"menu.title" = "VICTORY-NVIDIA SETTINGS"
+"menu.hint.kb" = "F1 / ESC: CLOSE"
+"menu.hint.pad_shortcut" = "F1 / ESC / L3+R3 / B"
+"menu.hint.pad_menu" = "F1 / ESC / B: CLOSE"
+"menu.help.kb" = "UP/DOWN PICK   LEFT/RIGHT CHANGE (AUTO-SAVES)   ENTER APPLY"
+"menu.help.pad" = "D-PAD/ARROWS PICK OR CHANGE   A/ENTER APPLY"
+
+# ── Common words ──────────────────────────────────────────────────
+"menu.common.not_set" = "NOT SET"
+"menu.common.none" = "NONE"
+"menu.common.live" = "LIVE"
+
+# ── Double-enter confirmation sentinels ───────────────────────────
+"menu.confirm.preload" = "ENTER AGAIN: SAVE, CLOSE THE GAME AND PRELOAD"
+"menu.confirm.clear" = "ENTER AGAIN: SAVE, CLOSE THE GAME AND CLEAR SHADERS"
+"menu.confirm.import" = "ENTER AGAIN: IMPORT IT AND RESTART THE GAME"
+
+# ════════════════════════════════════════════════════════════════
+# Settings items (order matches ITEMS)
+# ════════════════════════════════════════════════════════════════
+
+# 0. Interface language
+"menu.item.VICTORY_UI_LANGUAGE.label" = "INTERFACE LANGUAGE"
+"menu.item.VICTORY_UI_LANGUAGE.value.auto" = "AUTO"
+"menu.item.VICTORY_UI_LANGUAGE.value.en" = "English"
+"menu.item.VICTORY_UI_LANGUAGE.value.zh-CN" = "简体中文"
+"menu.item.VICTORY_UI_LANGUAGE.value.zh-TW" = "繁體中文"
+"menu.item.VICTORY_UI_LANGUAGE.value.ja" = "日本語"
+"menu.item.VICTORY_UI_LANGUAGE.value.ko" = "한국어"
+"menu.item.VICTORY_UI_LANGUAGE.value.fr-FR" = "Français"
+"menu.item.VICTORY_UI_LANGUAGE.value.ru-RU" = "Русский"
+"menu.item.VICTORY_UI_LANGUAGE.about.0" = "THE LANGUAGE OF THIS MENU AND THE PANELS. IT CHANGES AT"
+"menu.item.VICTORY_UI_LANGUAGE.about.1" = "ONCE AND IS KEPT FOR THE NEXT START. AUTO FOLLOWS THE"
+"menu.item.VICTORY_UI_LANGUAGE.about.2" = "WINDOWS LANGUAGE."
+
+# 1. Advisor
+"menu.item.VICTORY_ADVISOR.label" = "WHAT LIMITS FPS (F2)"
+"menu.item.VICTORY_ADVISOR.value.0" = "OFF"
+"menu.item.VICTORY_ADVISOR.value.1" = "ON"
+"menu.item.VICTORY_ADVISOR.about.0" = "A LINE AT THE TOP SAYS WHAT HOLDS THE FRAME RATE BACK"
+"menu.item.VICTORY_ADVISOR.about.1" = "(THE CARD, THE CPU, SHADERS STILL BEING MADE) AND WHAT"
+"menu.item.VICTORY_ADVISOR.about.2" = "MAY HELP. F2 TURNS IT ON OR OFF WHILE YOU PLAY."
+
+# 2. DLSS
+"menu.item.VICTORY_MENU_DLSS.label" = "DLSS"
+"menu.item.VICTORY_MENU_DLSS.value.quality" = "QUALITY"
+"menu.item.VICTORY_MENU_DLSS.value.balanced" = "BALANCED"
+"menu.item.VICTORY_MENU_DLSS.value.performance" = "PERFORMANCE"
+"menu.item.VICTORY_MENU_DLSS.value.ultraperformance" = "ULTRA PERFORMANCE"
+"menu.item.VICTORY_MENU_DLSS.value.dlaa" = "DLAA (NATIVE)"
+"menu.item.VICTORY_MENU_DLSS.value.off" = "OFF"
+"menu.item.VICTORY_MENU_DLSS.about.0" = "NVIDIA DLSS: THE GAME DRAWS A SMALLER PICTURE AND DLSS"
+"menu.item.VICTORY_MENU_DLSS.about.1" = "UPSCALES IT. QUALITY LOOKS BEST, PERFORMANCE IS FASTER."
+"menu.item.VICTORY_MENU_DLSS.about.2" = "NEEDS AN RTX CARD. OFF: THE PICTURE AS THE GAME DRAWS IT."
+"menu.item.VICTORY_MENU_DLSS.no_dlss.0" = "NVIDIA DLSS FILES MISSING (ABOUT 70 MB FROM NVIDIA)."
+"menu.item.VICTORY_MENU_DLSS.no_dlss.1" = "IN VICTORY PLAY, SAVE AND RESTART NOW TO DOWNLOAD."
+"menu.item.VICTORY_MENU_DLSS.no_dlss.2" = "FOR THE SCRIPT LAUNCHER, RUN GET-NVIDIA-DLSS.CMD."
+
+# 3. Frame generation
+"menu.item.VICTORY_MENU_FRAMEGEN.label" = "FRAME GENERATION"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.0" = "OFF"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.2" = "2X"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.3" = "3X"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.4" = "4X"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.5" = "5X"
+"menu.item.VICTORY_MENU_FRAMEGEN.value.6" = "6X (MOST)"
+"menu.item.VICTORY_MENU_FRAMEGEN.about.0" = "ADDS FRAMES MADE BETWEEN THE GAME FRAMES: SMOOTHER"
+"menu.item.VICTORY_MENU_FRAMEGEN.about.1" = "MOTION, A LITTLE MORE DELAY ON YOUR INPUT. 2X SHOWS TWICE"
+"menu.item.VICTORY_MENU_FRAMEGEN.about.2" = "THE FRAMES. 3X AND MORE NEED AN RTX 50 CARD (OR A MOD)."
+"menu.item.VICTORY_MENU_FRAMEGEN.restart.0" = "RESTART REQUIRED TO ENABLE FRAME GENERATION: THIS RUN"
+"menu.item.VICTORY_MENU_FRAMEGEN.restart.1" = "STARTED WITHOUT IT. SAVE AND RESTART NOW TURNS IT ON."
+"menu.item.VICTORY_MENU_FRAMEGEN.restart.2" = "AFTER THAT IT CHANGES, OR TURNS OFF, LIVE."
+
+# 4. Frame gen type
+"menu.item.VICTORY_MENU_FG_TYPE.label" = "FRAME GEN TYPE"
+"menu.item.VICTORY_MENU_FG_TYPE.value.auto" = "AUTO"
+"menu.item.VICTORY_MENU_FG_TYPE.value.dlss" = "DLSS"
+"menu.item.VICTORY_MENU_FG_TYPE.value.fsr" = "FSR 3 (OLDER CARDS)"
+"menu.item.VICTORY_MENU_FG_TYPE.value.fsr4" = "FSR 4 (EXPERIMENTAL)"
+"menu.item.VICTORY_MENU_FG_TYPE.about.0" = "WHICH FRAME GENERATION: DLSS ON RTX 40 AND LATER, OR"
+"menu.item.VICTORY_MENU_FG_TYPE.about.1" = "AMD FSR 3 ON OLDER CARDS (2X ONLY). AUTO PICKS THE ONE"
+"menu.item.VICTORY_MENU_FG_TYPE.about.2" = "YOUR CARD RUNS."
+
+# 5. Movie gate
+"menu.item.VICTORY_MOVIE_GATE.label" = "FRAME GEN PAUSED IN MOVIES"
+"menu.item.VICTORY_MOVIE_GATE.value.empty" = "OFF"
+"menu.item.VICTORY_MOVIE_GATE.value.1" = "ON"
+"menu.item.VICTORY_MOVIE_GATE.about.0" = "ON: FRAME GENERATION PAUSES WHILE THE GAME PLAYS A MOVIE."
+"menu.item.VICTORY_MOVIE_GATE.about.1" = "IN THE WORLD THE GAME WORKS ON A MOVIE NEARLY EVERY FRAME,"
+"menu.item.VICTORY_MOVIE_GATE.about.2" = "SO ON MAY LEAVE FRAME GEN OFF THE WHOLE TIME."
+
+# 6. MFG unlocker
+"menu.item.VICTORY_MFG_UNLOCKER.label" = "MFG UNLOCKER (MOD, RTX 20/30)"
+"menu.item.VICTORY_MFG_UNLOCKER.value.empty" = "OFF"
+"menu.item.VICTORY_MFG_UNLOCKER.value.1" = "ON"
+"menu.item.VICTORY_MFG_UNLOCKER.about.0" = "A MOD, NOT OURS: DLSS FRAME GEN ON RTX 20 AND 30 CARDS."
+"menu.item.VICTORY_MFG_UNLOCKER.about.1" = "ON: DOWNLOADED FROM ITS GITHUB, RUN WITH DLSS FRAME GEN."
+"menu.item.VICTORY_MFG_UNLOCKER.about.2" = "NVIDIA DOES NOT SUPPORT IT. IF THE GAME FAILS, TURN IT OFF."
+
+# 7. Force 3x on RTX 40
+"menu.item.VICTORY_FORCE_MFG_RTX40.label" = "FORCE 3X ON RTX 40 (MOD)"
+"menu.item.VICTORY_FORCE_MFG_RTX40.value.empty" = "OFF"
+"menu.item.VICTORY_FORCE_MFG_RTX40.value.1" = "ON"
+"menu.item.VICTORY_FORCE_MFG_RTX40.about.0" = "RTX 40: 3X DLSS FRAME GEN THROUGH MFG UNLOCKER (A MOD)."
+"menu.item.VICTORY_FORCE_MFG_RTX40.about.1" = "NO FLIP METERING ON RTX 40: PACING IS LESS EVEN THAN 2X."
+"menu.item.VICTORY_FORCE_MFG_RTX40.about.2" = "IF THE CARD GIVES FEWER, 2X STAYS. APPLIES AT NEXT START."
+
+# 8. Frame rate cap
+"menu.item.VICTORY_MENU_FPS.label" = "FRAME RATE CAP"
+"menu.item.VICTORY_MENU_FPS.value.1000" = "NONE"
+"menu.item.VICTORY_MENU_FPS.value.120" = "120"
+"menu.item.VICTORY_MENU_FPS.value.60" = "60"
+"menu.item.VICTORY_MENU_FPS.value.30" = "30 (THE GAME)"
+"menu.item.VICTORY_MENU_FPS.about.0" = "THE MOST FRAMES A SECOND SHOWN. 30 IS WHAT THE GAME RUNS"
+"menu.item.VICTORY_MENU_FPS.about.1" = "AT ON THE CONSOLE. A CAP KEEPS FRAMES EVEN AND THE CARD"
+"menu.item.VICTORY_MENU_FPS.about.2" = "COOLER. NONE: AS MANY AS THE PC MAKES."
+
+# 9. FPS line
+"menu.item.VICTORY_FPS_LINE.label" = "FPS AT THE TOP"
+"menu.item.VICTORY_FPS_LINE.value.0" = "OFF"
+"menu.item.VICTORY_FPS_LINE.value.1" = "ON"
+"menu.item.VICTORY_FPS_LINE.about.0" = "THE LINE AT THE TOP OF THE SCREEN WITH THE FRAME RATE"
+"menu.item.VICTORY_FPS_LINE.about.1" = "AND THE TIME EACH FRAME TAKES."
+"menu.item.VICTORY_FPS_LINE.about.2" = ""
+
+# 10. Stats panel
+"menu.item.VICTORY_PANEL.label" = "STATS PANEL (F3)"
+"menu.item.VICTORY_PANEL.value.0" = "OFF"
+"menu.item.VICTORY_PANEL.value.1" = "ON"
+"menu.item.VICTORY_PANEL.about.0" = "A PANEL OF NUMBERS: FRAME TIMES, CARD AND MEMORY USE,"
+"menu.item.VICTORY_PANEL.about.1" = "WHAT WAS SKIPPED OR IS WAITED FOR. F3 TURNS IT ON OR"
+"menu.item.VICTORY_PANEL.about.2" = "OFF WHILE YOU PLAY."
+
+# 11. Fullscreen
+"menu.item.VICTORY_FULLSCREEN.label" = "FULLSCREEN (NO BORDER)"
+"menu.item.VICTORY_FULLSCREEN.value.empty" = "OFF"
+"menu.item.VICTORY_FULLSCREEN.value.1" = "ON"
+"menu.item.VICTORY_FULLSCREEN.about.0" = "ON: THE GAME FILLS THE SCREEN IN A WINDOW WITH NO BORDER."
+"menu.item.VICTORY_FULLSCREEN.about.1" = "OFF: A NORMAL WINDOW YOU CAN MOVE AND RESIZE."
+"menu.item.VICTORY_FULLSCREEN.about.2" = ""
+
+# 12. Controls
+"menu.item.VICTORY_CONTROLS.label" = "CONTROLS"
+"menu.item.VICTORY_CONTROLS.value.empty" = "AUTO"
+"menu.item.VICTORY_CONTROLS.value.keyboard" = "KEYBOARD"
+"menu.item.VICTORY_CONTROLS.value.gamepad" = "GAMEPAD"
+"menu.item.VICTORY_CONTROLS.value.dualsense" = "DUALSENSE (NATIVE)"
+"menu.item.VICTORY_CONTROLS.about.0" = "AUTO: CONTROLLER PROMPTS, KEYBOARD ONES WHEN MOUSE AND"
+"menu.item.VICTORY_CONTROLS.about.1" = "KEYBOARD IS ON. GAMEPAD, DUALSENSE: CONTROLLERS ONLY."
+"menu.item.VICTORY_CONTROLS.about.2" = "KEYBOARD: THE GAME ALWAYS SEES THE KEYBOARD AND MOUSE."
+
+# 13. Mouse capture
+"menu.item.VICTORY_MOUSE_CAPTURE.label" = "MOUSE CAPTURE"
+"menu.item.VICTORY_MOUSE_CAPTURE.value.empty" = "OFF"
+"menu.item.VICTORY_MOUSE_CAPTURE.value.1" = "ON"
+"menu.item.VICTORY_MOUSE_CAPTURE.about.0" = "ON: THE MOUSE STAYS IN THE GAME WINDOW AND ITS POINTER"
+"menu.item.VICTORY_MOUSE_CAPTURE.about.1" = "IS HIDDEN WHILE YOU PLAY. OFF: THE POINTER STAYS FREE."
+"menu.item.VICTORY_MOUSE_CAPTURE.about.2" = ""
+
+# 14. Mouse and keyboard
+"menu.item.VICTORY_MNK.label" = "MOUSE AND KEYBOARD"
+"menu.item.VICTORY_MNK.value.empty" = "OFF"
+"menu.item.VICTORY_MNK.value.1" = "ON"
+"menu.item.VICTORY_MNK.about.0" = "ON: PLAY WITH A KEYBOARD AND MOUSE (THE KEYS ARE IN KEY"
+"menu.item.VICTORY_MNK.about.1" = "BINDINGS), AND THE GAME SHOWS KEYBOARD PROMPTS."
+"menu.item.VICTORY_MNK.about.2" = "OFF: CONTROLLERS ONLY, WITH CONTROLLER PROMPTS."
+
+# 15. Key bindings
+"menu.item.VICTORY_MENU_KEY_BINDINGS.label" = "KEY BINDINGS"
+"menu.item.VICTORY_MENU_KEY_BINDINGS.value.empty" = "ENTER OPENS"
+"menu.item.VICTORY_MENU_KEY_BINDINGS.about.0" = "ENTER OPENS THE LIST OF ACTIONS AND THEIR KEYS, TO PUT"
+"menu.item.VICTORY_MENU_KEY_BINDINGS.about.1" = "ANOTHER KEY OR MOUSE BUTTON ON ONE. NEEDS MOUSE AND"
+"menu.item.VICTORY_MENU_KEY_BINDINGS.about.2" = "KEYBOARD ON."
+
+# 16. Vehicle auto-center
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.label" = "VEHICLE AUTO-CENTER"
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.value.empty" = "OFF"
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.value.1" = "ON"
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.about.0" = "ON: THE GAME SWINGS THE CAMERA BACK BEHIND A VEHICLE"
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.about.1" = "YOU DRIVE. OFF: THE CAMERA STAYS WHERE YOU TURNED IT."
+"menu.item.VICTORY_VEHICLE_AUTO_CENTER.about.2" = ""
+
+# 17. English keyboard
+"menu.item.VICTORY_IME_ENGLISH.label" = "ENGLISH KEYBOARD"
+"menu.item.VICTORY_IME_ENGLISH.value.empty" = "OFF"
+"menu.item.VICTORY_IME_ENGLISH.value.1" = "ON"
+"menu.item.VICTORY_IME_ENGLISH.about.0" = "ON: AN ENGLISH KEYBOARD LAYOUT IS USED IN THE GAME"
+"menu.item.VICTORY_IME_ENGLISH.about.1" = "WINDOW, SO ANOTHER LANGUAGE INPUT DOES NOT TAKE THE KEYS."
+"menu.item.VICTORY_IME_ENGLISH.about.2" = ""
+
+# 18. Adapter
+"menu.item.VICTORY_ADAPTER.label" = "GPU"
+"menu.item.VICTORY_ADAPTER.value.empty" = "AUTO"
+"menu.item.VICTORY_ADAPTER.about.0" = "WHICH GRAPHICS CARD RUNS THE GAME, ON A PC WITH MORE"
+"menu.item.VICTORY_ADAPTER.about.1" = "THAN ONE. AUTO LETS WINDOWS AND THE GAME PICK."
+"menu.item.VICTORY_ADAPTER.about.2" = ""
+
+# 19. Console
+"menu.item.VICTORY_MENU_CONSOLE.label" = "CONSOLE"
+"menu.item.VICTORY_MENU_CONSOLE.value.series-x" = "SERIES X"
+"menu.item.VICTORY_MENU_CONSOLE.value.series-s" = "SERIES S (FASTER)"
+"menu.item.VICTORY_MENU_CONSOLE.about.0" = "WHICH CONSOLE THE GAME RUNS AS. SERIES X: MORE DETAIL AT"
+"menu.item.VICTORY_MENU_CONSOLE.about.1" = "A BIGGER SIZE. SERIES S: LESS DETAIL, SMALLER, FASTER ON"
+"menu.item.VICTORY_MENU_CONSOLE.about.2" = "SMALLER CARDS."
+
+# 20. Series X picture
+"menu.item.VICTORY_MENU_RES.label" = "SERIES X PICTURE"
+"menu.item.VICTORY_MENU_RES.value.1440" = "2560X1440"
+"menu.item.VICTORY_MENU_RES.value.1080to1440" = "1080P TO 1440P"
+"menu.item.VICTORY_MENU_RES.value.4k" = "3840X2160"
+"menu.item.VICTORY_MENU_RES.about.0" = "THE SIZE THE GAME DRAWS AT AS A SERIES X. SMALLER IS"
+"menu.item.VICTORY_MENU_RES.about.1" = "FASTER. 1080P TO 1440P: DRAWN AT 1080P, SHOWN AT 1440P."
+"menu.item.VICTORY_MENU_RES.about.2" = ""
+
+# 21. Series S picture
+"menu.item.VICTORY_MENU_S_RES.label" = "SERIES S PICTURE"
+"menu.item.VICTORY_MENU_S_RES.value.720" = "1280X720 (THE GAME)"
+"menu.item.VICTORY_MENU_S_RES.value.626" = "1113X626"
+"menu.item.VICTORY_MENU_S_RES.value.540" = "960X540"
+"menu.item.VICTORY_MENU_S_RES.value.360" = "640X360 (FASTEST)"
+"menu.item.VICTORY_MENU_S_RES.about.0" = "THE SIZE THE GAME RENDERS AT. THE PICTURE IS 1920X1080."
+"menu.item.VICTORY_MENU_S_RES.about.1" = "OTHER THAN 720 NEEDS DLSS: 720 QUALITY, 626 BALANCED, 540"
+"menu.item.VICTORY_MENU_S_RES.about.2" = "PERFORMANCE, 360 ULTRA PERF. NO DLAA: IT STOPS THE GAME."
+
+# 22. DLSS model
+"menu.item.VICTORY_DLSS_PRESET.label" = "DLSS MODEL"
+"menu.item.VICTORY_DLSS_PRESET.value.empty" = "DEFAULT"
+"menu.item.VICTORY_DLSS_PRESET.value.auto" = "AUTO (BY MODE)"
+"menu.item.VICTORY_DLSS_PRESET.value.k" = "K"
+"menu.item.VICTORY_DLSS_PRESET.value.j" = "J"
+"menu.item.VICTORY_DLSS_PRESET.value.m" = "M"
+"menu.item.VICTORY_DLSS_PRESET.value.l" = "L"
+"menu.item.VICTORY_DLSS_PRESET.about.0" = "THE DLSS MODEL THAT UPSCALES. DEFAULT: THE ONE THE GAME"
+"menu.item.VICTORY_DLSS_PRESET.about.1" = "SHIPS WITH. AUTO: WHAT NVIDIA ADVISES FOR THE DLSS MODE."
+"menu.item.VICTORY_DLSS_PRESET.about.2" = "OR PICK ONE YOURSELF."
+
+# 23. Light estimate
+"menu.item.VICTORY_AMBIENT.label" = "LIGHT ESTIMATE"
+"menu.item.VICTORY_AMBIENT.value.0.8" = "0.8"
+"menu.item.VICTORY_AMBIENT.value.1" = "1"
+"menu.item.VICTORY_AMBIENT.value.0.5" = "0.5"
+"menu.item.VICTORY_AMBIENT.value.empty" = "OFF"
+"menu.item.VICTORY_AMBIENT.about.0" = "LIGHT FOR PLACES THE GAME LIGHTS WITH ITS RAY TRACING,"
+"menu.item.VICTORY_AMBIENT.about.1" = "MADE WITHOUT IT. HIGHER IS BRIGHTER IN SHADE."
+"menu.item.VICTORY_AMBIENT.about.2" = "OFF: NONE, SO ROOMS AND SHADOWS ARE DARKER."
+
+# 24. Gray shadow lift
+"menu.item.VICTORY_SHADOW_LIFT.label" = "GRAY SHADOW LIFT"
+"menu.item.VICTORY_SHADOW_LIFT.value.0" = "0% (OFF)"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.03" = "10%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.06" = "20%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.09" = "30%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.12" = "40%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.15" = "50%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.18" = "60%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.21" = "70%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.24" = "80%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.27" = "90%"
+"menu.item.VICTORY_SHADOW_LIFT.value.0.3" = "100% (MAX)"
+"menu.item.VICTORY_SHADOW_LIFT.about.0" = "BRIGHTENS DARK SCENE PIXELS BEFORE THE INTERFACE."
+"menu.item.VICTORY_SHADOW_LIFT.about.1" = "0% IS OFF, 100% IS THE MAXIMUM GRAY LIFT."
+"menu.item.VICTORY_SHADOW_LIFT.about.2" = "APPLIES LIVE AND SAVES WITHOUT RESTARTING."
+
+# 25. Neutral probe
+"menu.item.VICTORY_PROBE_NEUTRAL.label" = "NEUTRAL PROBE LIGHT"
+"menu.item.VICTORY_PROBE_NEUTRAL.value.0" = "OFF"
+"menu.item.VICTORY_PROBE_NEUTRAL.value.0.3" = "ON"
+"menu.item.VICTORY_PROBE_NEUTRAL.about.0" = "ON: PLAIN GRAY LIGHT WHERE THE LIGHT ESTIMATE HAS NONE,"
+"menu.item.VICTORY_PROBE_NEUTRAL.about.1" = "IN PLACE OF A COLOURED CAST. NO EFFECT WITH RAY TRACING"
+"menu.item.VICTORY_PROBE_NEUTRAL.about.2" = "ON OR LIGHT ESTIMATE OFF."
+
+# 26. Reflection estimate
+"menu.item.VICTORY_AMBIENT_SPECULAR.label" = "REFLECTION ESTIMATE"
+"menu.item.VICTORY_AMBIENT_SPECULAR.value.empty" = "OFF"
+"menu.item.VICTORY_AMBIENT_SPECULAR.value.1" = "ON"
+"menu.item.VICTORY_AMBIENT_SPECULAR.about.0" = "ON: REFLECTIONS GET A STAND-IN FOR WHAT THEY WOULD SHOW,"
+"menu.item.VICTORY_AMBIENT_SPECULAR.about.1" = "IN PLACE OF THE SKY. IT CAN TAKE ODD COLOURS: OFF IF"
+"menu.item.VICTORY_AMBIENT_SPECULAR.about.2" = "REFLECTIONS LOOK WRONG."
+
+# 27. Fog cap
+"menu.item.VICTORY_AMBIENT_AIR.label" = "FOG CAP"
+"menu.item.VICTORY_AMBIENT_AIR.value.empty" = "NONE"
+"menu.item.VICTORY_AMBIENT_AIR.value.1" = "1"
+"menu.item.VICTORY_AMBIENT_AIR.value.1.5" = "1.5"
+"menu.item.VICTORY_AMBIENT_AIR.value.2" = "2"
+"menu.item.VICTORY_AMBIENT_AIR.about.0" = "THE MOST LIGHT THE FOG AND HAZE MAY HAVE. LOWER KEEPS"
+"menu.item.VICTORY_AMBIENT_AIR.about.1" = "FOG FROM GLOWING TOO BRIGHT. NONE: AS THE GAME MAKES IT."
+"menu.item.VICTORY_AMBIENT_AIR.about.2" = ""
+
+# 28. Ray tracing
+"menu.item.VICTORY_BVH_BUILDER.label" = "RAY TRACING"
+"menu.item.VICTORY_BVH_BUILDER.value.empty" = "OFF"
+"menu.item.VICTORY_BVH_BUILDER.value.1" = "ON"
+"menu.item.VICTORY_BVH_BUILDER.about.0" = "THE RAY TRACING OF THE GAME: LIGHT, SHADOWS, REFLECTIONS."
+"menu.item.VICTORY_BVH_BUILDER.about.1" = "LOOKS BEST, BUT SLOWER, AND IT NEEDS MORE CARD MEMORY."
+"menu.item.VICTORY_BVH_BUILDER.about.2" = "OFF: LIGHT ESTIMATE STANDS IN."
+
+# 29. Hardware ray tracing
+"menu.item.VICTORY_HW_RT.label" = "HARDWARE RAY TRACING"
+"menu.item.VICTORY_HW_RT.value.empty" = "OFF"
+"menu.item.VICTORY_HW_RT.value.1" = "ON"
+"menu.item.VICTORY_HW_RT.about.0" = "THE RAYS OF THE GAME ON THE RAY TRACING CORES OF THE CARD."
+"menu.item.VICTORY_HW_RT.about.1" = "A TRIAL: IN PLACE OF RAY TRACING ABOVE, NOT WITH IT."
+"menu.item.VICTORY_HW_RT.about.2" = "THE RAY TRACING SHADERS ARE TRANSLATED AGAIN."
+
+# 30. Water light
+"menu.item.VICTORY_WATER_LIGHT.label" = "WATER LIGHT"
+"menu.item.VICTORY_WATER_LIGHT.value.empty" = "OFF"
+"menu.item.VICTORY_WATER_LIGHT.value.1" = "ON"
+"menu.item.VICTORY_WATER_LIGHT.about.0" = "ON: THE WATER GETS THE LIGHT OF ITS OWN DEPTH. OFF: THE"
+"menu.item.VICTORY_WATER_LIGHT.about.1" = "WATER IS DARKER AND BLUER, A LITTLE FASTER."
+"menu.item.VICTORY_WATER_LIGHT.about.2" = ""
+
+# 31. Leave out
+"menu.item.VICTORY_LEAVE_OUT.label" = "FACE RELOCATION AND HEAT HAZE"
+"menu.item.VICTORY_LEAVE_OUT.value.empty" = "RUN (SLOWER, SMEARS)"
+"menu.item.VICTORY_LEAVE_OUT.value.02384a60fda6f2d0,731a39171b568298" = "LEFT OUT"
+"menu.item.VICTORY_LEAVE_OUT.about.0" = "LEFT OUT: TWO STEPS OF THE GAME ARE SKIPPED, THE FACE"
+"menu.item.VICTORY_LEAVE_OUT.about.1" = "RELOCATION AND THE HEAT HAZE. FASTER, AND THEY BROKE THE"
+"menu.item.VICTORY_LEAVE_OUT.about.2" = "PICTURE ON SOME CARDS. RUN: THE GAME DOES BOTH."
+
+# 32. Early depth
+"menu.item.VICTORY_EARLY_DEPTH.label" = "EARLY DEPTH TEST"
+"menu.item.VICTORY_EARLY_DEPTH.value.empty" = "OFF"
+"menu.item.VICTORY_EARLY_DEPTH.value.1" = "ON"
+"menu.item.VICTORY_EARLY_DEPTH.about.0" = "ON: PIXELS HIDDEN BEHIND OTHERS ARE DROPPED BEFORE THEY"
+"menu.item.VICTORY_EARLY_DEPTH.about.1" = "ARE COLOURED, AS ON THE CONSOLE. FASTER. OFF IS FOR"
+"menu.item.VICTORY_EARLY_DEPTH.about.2" = "TESTS."
+
+# 33. WC no back
+"menu.item.VICTORY_WC_NO_BACK.label" = "SKIP BIG COPY-BACKS"
+"menu.item.VICTORY_WC_NO_BACK.value.empty" = "OFF"
+"menu.item.VICTORY_WC_NO_BACK.value.1" = "ON"
+"menu.item.VICTORY_WC_NO_BACK.about.0" = "ON: WHAT SHADERS WRITE INTO BIG BUFFERS STAYS ON THE"
+"menu.item.VICTORY_WC_NO_BACK.about.1" = "CARD, NOT COPIED BACK TO THE PC EACH FRAME. FASTER."
+"menu.item.VICTORY_WC_NO_BACK.about.2" = "OFF ONLY TO TEST A MISSING PART OF THE PICTURE."
+
+# 34. Soft views
+"menu.item.VICTORY_SOFT_VIEWS.label" = "SOFT VIEWS (NO CUT FREEZES)"
+"menu.item.VICTORY_SOFT_VIEWS.value.empty" = "OFF"
+"menu.item.VICTORY_SOFT_VIEWS.value.copies" = "ON"
+"menu.item.VICTORY_SOFT_VIEWS.about.0" = "ON: MEMORY THE GAME MAPS TWICE IS KEPT AS COPIES, NOT"
+"menu.item.VICTORY_SOFT_VIEWS.about.1" = "AS WINDOWS VIEWS, WHICH FROZE THE GAME AT CUTS."
+"menu.item.VICTORY_SOFT_VIEWS.about.2" = ""
+
+# 35. Texture no wait
+"menu.item.VICTORY_TEXTURE_NO_WAIT.label" = "TEXTURE NO WAIT"
+"menu.item.VICTORY_TEXTURE_NO_WAIT.value.empty" = "OFF"
+"menu.item.VICTORY_TEXTURE_NO_WAIT.value.1" = "ON"
+"menu.item.VICTORY_TEXTURE_NO_WAIT.about.0" = "ON: A TEXTURE STILL LOADING IS SHOWN WITH WHAT IS THERE,"
+"menu.item.VICTORY_TEXTURE_NO_WAIT.about.1" = "NOT WAITED FOR. FEWER STALLS, A BLURRY TEXTURE FOR A"
+"menu.item.VICTORY_TEXTURE_NO_WAIT.about.2" = "MOMENT."
+
+# 36. Painted every
+"menu.item.VICTORY_PAINTED_EVERY.label" = "REPAINTED TEXTURES"
+"menu.item.VICTORY_PAINTED_EVERY.value.empty" = "OFF"
+"menu.item.VICTORY_PAINTED_EVERY.value.1" = "EVERY FRAME"
+"menu.item.VICTORY_PAINTED_EVERY.value.4" = "EVERY 4 FRAMES"
+"menu.item.VICTORY_PAINTED_EVERY.about.0" = "TEXTURES THE GAME PAINTS AGAIN WITHOUT SAYING SO ARE"
+"menu.item.VICTORY_PAINTED_EVERY.about.1" = "LOOKED AT THIS OFTEN. OFTENER SHOWS CHANGES SOONER,"
+"menu.item.VICTORY_PAINTED_EVERY.about.2" = "BUT COSTS TIME. OFF: THE USUAL CHECKS."
+
+# 37. Relay
+"menu.item.VICTORY_RELAY.label" = "RELAY (SPEED, TRIANGLES)"
+"menu.item.VICTORY_RELAY.value.0" = "0 OFF"
+"menu.item.VICTORY_RELAY.value.1" = "1"
+"menu.item.VICTORY_RELAY.value.2" = "2"
+"menu.item.VICTORY_RELAY.about.0" = "SENDS THE DRAWING OF THE GAME TO THE CARD FROM A THREAD"
+"menu.item.VICTORY_RELAY.about.1" = "OF OURS. HIGHER STAGES ARE FASTER, AND MAY SHOW BROKEN"
+"menu.item.VICTORY_RELAY.about.2" = "TRIANGLES ON SOME PCS: LOWER IT IF THEY DO."
+
+# 38. Card steps
+"menu.item.VICTORY_CARD_STEPS.label" = "CARD STEPS"
+"menu.item.VICTORY_CARD_STEPS.value.0" = "0 OFF"
+"menu.item.VICTORY_CARD_STEPS.value.1" = "1"
+"menu.item.VICTORY_CARD_STEPS.value.2" = "2"
+"menu.item.VICTORY_CARD_STEPS.about.0" = "STEPS THAT WAITED FOR THE CARD ON THE CPU ARE DONE ON THE"
+"menu.item.VICTORY_CARD_STEPS.about.1" = "CARD IN ORDER. HIGHER STAGES ARE FASTER: LOWER IT IF THE"
+"menu.item.VICTORY_CARD_STEPS.about.2" = "PICTURE BREAKS."
+
+# 39. Placed fills
+"menu.item.VICTORY_PLACED_FILLS.label" = "CONSTANTS AFTER PLACED COPIES"
+"menu.item.VICTORY_PLACED_FILLS.value.empty" = "OFF"
+"menu.item.VICTORY_PLACED_FILLS.value.1" = "ON"
+"menu.item.VICTORY_PLACED_FILLS.about.0" = "ON: A FILL THAT READS WHAT A COPY JUST WROTE TAKES IT"
+"menu.item.VICTORY_PLACED_FILLS.about.1" = "FROM THE CARD, NOT AFTER A WAIT. FASTER ON SOME PCS."
+"menu.item.VICTORY_PLACED_FILLS.about.2" = ""
+
+# 40. Narrow barriers
+"menu.item.VICTORY_NARROW_BARRIERS.label" = "NARROW GPU BARRIERS"
+"menu.item.VICTORY_NARROW_BARRIERS.value.empty" = "OFF"
+"menu.item.VICTORY_NARROW_BARRIERS.value.1" = "ON"
+"menu.item.VICTORY_NARROW_BARRIERS.about.0" = "ON: THE WAITS BETWEEN GPU WORK COVER ONLY WHAT IS USED,"
+"menu.item.VICTORY_NARROW_BARRIERS.about.1" = "NOT EVERYTHING. CAN BE FASTER. A TEST: OFF IF THE"
+"menu.item.VICTORY_NARROW_BARRIERS.about.2" = "PICTURE BREAKS."
+
+# 41. Indirect batch
+"menu.item.VICTORY_INDIRECT_BATCH.label" = "INDIRECT BATCH"
+"menu.item.VICTORY_INDIRECT_BATCH.value.0" = "0 OFF"
+"menu.item.VICTORY_INDIRECT_BATCH.value.1" = "1"
+"menu.item.VICTORY_INDIRECT_BATCH.value.2" = "2"
+"menu.item.VICTORY_INDIRECT_BATCH.about.0" = "DRAWS THE GAME HAS THE CARD WORK OUT ARE SENT IN BATCHES."
+"menu.item.VICTORY_INDIRECT_BATCH.about.1" = "HIGHER STAGES BATCH MORE: FASTER. LOWER IT IF PARTS OF"
+"menu.item.VICTORY_INDIRECT_BATCH.about.2" = "THE PICTURE GO MISSING."
+
+# 42. Card buffers min KB
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.label" = "CARD COMPARES FROM (KB)"
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.value.64" = "64"
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.value.1024" = "1024"
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.about.0" = "THE SMALLEST GAME BUFFER CHECKED FOR CHANGES ON THE CARD"
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.about.1" = "IN PLACE OF THE CPU. 64 CHECKS MORE OF THEM THERE: LESS"
+"menu.item.VICTORY_CARD_BUFFERS_MIN_KB.about.2" = "CPU TIME, MORE CARD MEMORY."
+
+# 43. Port constants
+"menu.item.VICTORY_PORT_CONSTANTS.label" = "CONSTANTS HEAP IN PLACE"
+"menu.item.VICTORY_PORT_CONSTANTS.value.empty" = "OFF"
+"menu.item.VICTORY_PORT_CONSTANTS.value.1" = "ON"
+"menu.item.VICTORY_PORT_CONSTANTS.about.0" = "ON: THE SMALL GRAPHICS HEAP OF THE GAME LIVES IN CARD"
+"menu.item.VICTORY_PORT_CONSTANTS.about.1" = "MEMORY IN PLACE, NOT AS COPIES. A TEST: OFF IF THE"
+"menu.item.VICTORY_PORT_CONSTANTS.about.2" = "PICTURE BREAKS."
+
+# 44. Thin lists
+"menu.item.VICTORY_THIN.label" = "THIN LISTS"
+"menu.item.VICTORY_THIN.value.empty" = "OFF"
+"menu.item.VICTORY_THIN.value.1" = "ON"
+"menu.item.VICTORY_THIN.about.0" = "ON: THE DRAWING CALLS OF THE GAME ARE RECORDED ON OUR"
+"menu.item.VICTORY_THIN.about.1" = "THREAD. USUALLY FASTER. FRAME GENERATION NEEDS IT, OR"
+"menu.item.VICTORY_THIN.about.2" = "ASYNC SUBMIT."
+
+# 45. Join parts
+"menu.item.VICTORY_JOIN_PARTS.label" = "JOIN PARTS"
+"menu.item.VICTORY_JOIN_PARTS.value.empty" = "1 (OFF)"
+"menu.item.VICTORY_JOIN_PARTS.value.8" = "8"
+"menu.item.VICTORY_JOIN_PARTS.about.0" = "HOW MANY PARTS OF THE GAME WORK ARE SENT TO THE CARD AS"
+"menu.item.VICTORY_JOIN_PARTS.about.1" = "ONE. 8 SENDS FEWER, BIGGER PIECES: LESS CPU TIME."
+"menu.item.VICTORY_JOIN_PARTS.about.2" = ""
+
+# 46. Async submit
+"menu.item.VICTORY_ASYNC_SUBMIT.label" = "ASYNC SUBMIT (FRAME GEN WITHOUT THIN)"
+"menu.item.VICTORY_ASYNC_SUBMIT.value.empty" = "OFF"
+"menu.item.VICTORY_ASYNC_SUBMIT.value.1" = "ON"
+"menu.item.VICTORY_ASYNC_SUBMIT.about.0" = "ON: WORK FOR THE CARD IS SENT FROM A THREAD OF OURS, IN"
+"menu.item.VICTORY_ASYNC_SUBMIT.about.1" = "ORDER. LETS FRAME GENERATION RUN WITH THIN LISTS OFF."
+"menu.item.VICTORY_ASYNC_SUBMIT.about.2" = ""
+
+# ════════════════════════════════════════════════════════════════
+# Bottom action buttons
+# ════════════════════════════════════════════════════════════════
+"menu.action.0.label" = "PRELOAD SHADERS (RESTARTS THE GAME)"
+"menu.action.1.label" = "CLEAR SHADER CACHE (RESTARTS THE GAME)"
+"menu.action.2.label" = "RESET ALL TO PLAY DEFAULTS"
+"menu.action.3.label" = "EXPORT SAVE (TO SAVES IN THE GAME FOLDER)"
+"menu.action.4.label" = "IMPORT SAVE (PICK FROM SAVES)"
+"menu.action.5.label" = "CLOSE"
+"menu.action.6.label" = "SAVE AND CLOSE GAME"
+"menu.action.7.label" = "SAVE AND RESTART NOW"
+"menu.action.8.label" = "SAVE FOR NEXT START"
+
+# Action description blocks
+"menu.action.preload.about.0" = "MAKES EVERY SHADER AHEAD, THEN STARTS THE GAME AGAIN."
+"menu.action.preload.about.1" = "TAKES A WHILE: MAYBE A LONG TIME, DEPENDING ON HARDWARE."
+"menu.action.preload.about.2" = "A LATER UPDATE OF THIS BUILD MAY NEED A NEW PRELOAD."
+"menu.action.clear.about.0" = "DELETES THE SHADERS AND PIPELINES MADE SO FAR AND RESTARTS."
+"menu.action.clear.about.1" = "THE FIRST START AFTER IT MAY MISS PARTS OF THE PICTURE:"
+"menu.action.clear.about.2" = "START ONCE MORE, OR PRELOAD SHADERS. SAVES ARE KEPT."
+"menu.action.export.about.0" = "MAKES A ZIP OF YOUR SAVE IN SAVES, IN THE FOLDER OF"
+"menu.action.export.about.1" = "GAME_SCARLETT_MASTER.EXE. SEND THAT ZIP TO SHARE IT."
+"menu.action.export.about.2" = "YOUR SAVE STAYS AS IT IS. GAME SETTINGS ARE LEFT OUT."
+"menu.action.import.about.0" = "PUT A SAVE ZIP INTO SAVES, IN THE FOLDER OF"
+"menu.action.import.about.1" = "GAME_SCARLETT_MASTER.EXE, THEN PRESS ENTER HERE AND"
+"menu.action.import.about.2" = "PICK IT FROM THE LIST. YOUR GAME SETTINGS ARE KEPT."
+"menu.action.save_restart.about.0" = "SAVE THESE SETTINGS AND START THE GAME AGAIN WITH THEM."
+"menu.action.save_restart.about.1" = "PROGRESS SINCE THE LAST SAVE IS LOST."
+"menu.action.save_restart.about.2" = ""
+"menu.action.save_next.about.0" = "SAVE THESE SETTINGS FOR THE NEXT START. EACH CHANGE IS"
+"menu.action.save_next.about.1" = "ALSO SAVED AS YOU MAKE IT: THIS IS ONLY A CONFIRMATION."
+"menu.action.save_next.about.2" = ""
+"menu.action.save_quit.about.0" = "SAVE THESE SETTINGS AND CLOSE THE GAME."
+"menu.action.save_quit.about.1" = "PROGRESS SINCE THE LAST SAVE IS LOST."
+"menu.action.save_quit.about.2" = ""
+"menu.action.reset.about.0" = "REMOVE YOUR SAVED SETTINGS: THE NEXT START PLAYS THE"
+"menu.action.reset.about.1" = "LAUNCHER DEFAULTS. YOUR GAME SAVES ARE KEPT."
+"menu.action.reset.about.2" = ""
+"menu.action.close.about.0" = "CLOSE THIS MENU. CHANGES ARE SAVED AS YOU MAKE THEM."
+"menu.action.close.about.1" = ""
+"menu.action.close.about.2" = ""
+
+# ════════════════════════════════════════════════════════════════
+# Import-save picker sub-view
+# ════════════════════════════════════════════════════════════════
+"menu.pick.title" = "IMPORT SAVE"
+"menu.pick.hint.kb" = "ESC: BACK"
+"menu.pick.hint.pad" = "ESC / B: BACK"
+"menu.pick.help.kb" = "UP/DOWN PICK   ENTER TWICE IMPORTS IT"
+"menu.pick.help.pad" = "UP/DOWN PICK   ENTER OR A TWICE TO IMPORT"
+"menu.pick.none" = "NONE YET: PUT A SAVE ZIP INTO SAVES IN THE GAME FOLDER"
+"menu.pick.back" = "BACK TO THE SETTINGS"
+"menu.pick.count" = "{n} IN SAVES"
+"menu.pick.about.0" = "SAVE ZIPS IN SAVES, NEWEST FIRST."
+"menu.pick.about.1" = "PRESS ENTER TWICE: THE GAME RESTARTS WITH THE PICKED SAVE."
+"menu.pick.about.2" = "YOUR OLD SAVE IS ZIPPED INTO SAVES FIRST, SO IT IS KEPT."
+
+# ════════════════════════════════════════════════════════════════
+# Key-bindings sub-view
+# ════════════════════════════════════════════════════════════════
+"menu.bind.title" = "KEY BINDINGS"
+"menu.bind.hint" = "ESC: BACK"
+"menu.bind.help" = "UP/DOWN PICK   ENTER, THEN A KEY OR MOUSE BUTTON"
+"menu.bind.back" = "BACK TO THE SETTINGS"
+"menu.bind.immediate" = "SAVED TO BINDINGS.INI IMMEDIATELY"
+"menu.bind.off" = "TURN ON MOUSE AND KEYBOARD AND RESTART FIRST"
+"menu.bind.save_failed" = "COULD NOT SAVE BINDINGS.INI"
+"menu.bind.about.0" = "THE KEY OR MOUSE BUTTON PRESSED REPLACES THE LINE KEYS."
+"menu.bind.about.1" = "ESC CANCELS. LEFT/RIGHT CHANGES THE SENSITIVITY."
+"menu.bind.about.2" = "SAVED TO BINDINGS.INI AND USED AT ONCE."
+"menu.bind.row.MoveUp.label" = "MOVE FORWARD"
+"menu.bind.row.MoveDown.label" = "MOVE BACK"
+"menu.bind.row.MoveLeft.label" = "MOVE LEFT"
+"menu.bind.row.MoveRight.label" = "MOVE RIGHT"
+"menu.bind.row.RT.label" = "RT (SHOOT, ACCELERATE)"
+"menu.bind.row.LT.label" = "LT (AIM, BRAKE)"
+"menu.bind.row.A.label" = "A (CONFIRM)"
+"menu.bind.row.B.label" = "B (BACK)"
+"menu.bind.row.X.label" = "X"
+"menu.bind.row.Y.label" = "Y (CAR IN OR OUT)"
+"menu.bind.row.LB.label" = "LB"
+"menu.bind.row.RB.label" = "RB"
+"menu.bind.row.LS.label" = "LEFT STICK CLICK"
+"menu.bind.row.RS.label" = "RIGHT STICK CLICK"
+"menu.bind.row.Menu.label" = "MENU"
+"menu.bind.row.View.label" = "VIEW"
+"menu.bind.row.DpadUp.label" = "D-PAD UP"
+"menu.bind.row.DpadDown.label" = "D-PAD DOWN"
+"menu.bind.row.DpadLeft.label" = "D-PAD LEFT"
+"menu.bind.row.DpadRight.label" = "D-PAD RIGHT"
+"menu.bind.row.Sensitivity.label" = "MOUSE SENSITIVITY"
+
+# ════════════════════════════════════════════════════════════════
+# Status notes
+# ════════════════════════════════════════════════════════════════
+"menu.note.framegen_restart" = "RESTART REQUIRED TO ENABLE FRAME GENERATION"
+"menu.note.no_folder" = "NO FOLDER FOR THE SETTINGS FILE"
+"menu.note.saved_next" = "SAVED. APPLIES AT THE NEXT START"
+"menu.note.saved_launcher" = "SAVED. APPLIES WHEN VICTORY.EXE STARTS THE GAME"
+"menu.note.save_failed" = "COULD NOT SAVE THE SETTINGS FILE"
+"menu.note.relaunch_yourself" = "SAVED. START THE LAUNCHER AGAIN YOURSELF"
+"menu.note.restart_failed" = "SAVED, BUT THE RESTART FAILED"
+"menu.note.warmup_mark" = "WARMED UP, BUT THE MARK WOULD NOT WRITE: THIS RUN GOES ON"
+"menu.note.save_folders_unknown" = "SAVE FOLDERS NOT KNOWN IN THIS START"
+"menu.note.exported" = "EXPORTED TO SAVES: {name}.ZIP"
+"menu.note.nothing_to_export" = "NOTHING TO EXPORT: THE GAME HAS NOT SAVED YET"
+"menu.note.export_failed" = "EXPORT FAILED: THE GAME FOLDER CANNOT BE WRITTEN"
+"menu.note.no_save_to_import" = "NO SAVE TO IMPORT: PUT ONE IN SAVES FIRST"
+"menu.note.import_no_save" = "IMPORT FAILED: NO SAVE IN THAT ZIP"
+"menu.note.import_bad_zip" = "IMPORT FAILED: THAT ZIP IS DAMAGED OR NOT A SAVE"
+"menu.note.import_restart_failed" = "IMPORTED, BUT THE RESTART FAILED: CLOSE THE GAME NOW"
+"menu.note.reset_done" = "RESET. PLAY DEFAULTS AT THE NEXT START"
+"menu.note.saved_on_now" = "SAVED. ON NOW"
+"menu.note.sensitivity" = "MOUSE SENSITIVITY: {v}"
+"menu.note.press_key" = "PRESS A KEY OR MOUSE BUTTON: {label}"
+"menu.note.language_saved" = "LANGUAGE SAVED, APPLIED NOW"
+"menu.note.language_save_failed" = "LANGUAGE ON, SAVE FAILED: {error}"
+"menu.note.language_cannot_switch" = "LANGUAGE CANNOT BE SWITCHED"
+
+# Footer
+"menu.footer.changed" = "* = CHANGED (AUTO-SAVED, APPLIES NEXT START UNLESS LIVE)"
+
+# ════════════════════════════════════════════════════════════════
+# Stats panel (F3)
+# ════════════════════════════════════════════════════════════════
+
+# Common panel words
+"panel.common.off" = "OFF"
+"panel.common.on" = "ON"
+"panel.common.wait" = "WAIT"
+"panel.common.2x_on" = "2X ON"
+"panel.common.off_p" = "OFF {p}P"
+
+# Stats row labels
+"panel.stat.fps" = "FPS"
+"panel.stat.frame" = "FRAME"
+"panel.stat.longest" = "LONGEST"
+"panel.stat.fg" = "FG"
+"panel.stat.fsr3" = "FSR3"
+"panel.stat.dlss" = "DLSS"
+"panel.stat.rt" = "RT"
+"panel.stat.draws" = "DRAWS"
+"panel.stat.dropped" = "DROPPED"
+"panel.stat.submit_busy" = "SUBMIT BUSY"
+"panel.stat.waits_gpu" = "WAITS FOR GPU"
+"panel.stat.gpu_busy" = "GPU BUSY"
+"panel.stat.copy_back" = "COPY BACK"
+"panel.stat.ram" = "RAM"
+"panel.stat.free_ram" = "FREE RAM"
+"panel.stat.vram" = "VRAM"
+"panel.stat.shared" = "SHARED"
+"panel.stat.cpu" = "CPU"
+"panel.stat.commit_left" = "COMMIT LEFT"
+"panel.stat.this_panel" = "THIS PANEL"
+
+# Sparkline labels
+"panel.graph.fps" = "FPS"
+"panel.graph.cpu" = "CPU"
+"panel.graph.ram" = "RAM"
+"panel.graph.vram" = "VRAM"
+
+# First-start footer
+"panel.first_start.0" = "SHOWN FOR 1 MINUTE ON THE FIRST START OF A NEW BUILD, TO SAY WHAT"
+"panel.first_start.1" = "THE GAME IS DOING. KEEP IT ON: F2, OR F1 > WHAT LIMITS FPS (F2)"
+
+# Advisor head
+"panel.advice.head" = "{fps} FPS  ({ms} MS PER FRAME)"
+
+# GPU help lines
+"panel.advice.gpu_help_rays" = "TURN OFF RAY TRACING IN F1, OR PICK A LOWER DLSS MODE"
+"panel.advice.gpu_help_dlss" = "SET DLSS TO BALANCED OR PERFORMANCE IN F1"
+"panel.advice.gpu_help_framegen" = "TURN ON FRAME GENERATION IN F1"
+"panel.advice.gpu_help_resolution" = "PICK A LOWER DLSS MODE OR A SMALLER RESOLUTION"
+
+# GPU fully busy
+"panel.advice.gpu_busy" = "LIMIT: YOUR GPU IS FULLY BUSY ({gpu} OF EVERY {ms} MS)"
+"panel.advice.gpu_busy_also" = "ALSO: YOUR GPU IS FULLY BUSY ({gpu} OF EVERY {ms} MS)"
+
+# Shaders compiling
+"panel.advice.shaders_compiling" = "LIMIT: {n} SHADERS STILL COMPILING (STUTTER, MISSING OBJECTS)"
+"panel.advice.shaders_help" = "WAIT, IT CLEARS BY ITSELF. RUN THE PRELOAD BEFORE PLAYING"
+
+# Frame rate cap
+"panel.advice.fps_cap" = "LIMIT: THE FRAME RATE CAP ({fps} FPS)"
+"panel.advice.fps_cap_help" = "RAISE FRAME RATE CAP IN F1"
+
+# CPU limit
+"panel.advice.cpu_limit" = "LIMIT: YOUR CPU (THE GPU WAITS {idle} OF EVERY {ms} MS)"
+"panel.advice.cpu_help_framegen" = "TURN ON FRAME GENERATION IN F1. LOWER GRAPHICS WILL NOT HELP"
+"panel.advice.cpu_help_bg" = "CLOSE BACKGROUND APPS. LOWER GRAPHICS WILL NOT HELP"
+
+# Video memory full
+"panel.advice.vram_full" = "ALSO: VIDEO MEMORY IS FULL ({vram} OF {budget} GB)"
+"panel.advice.vram_help" = "A LOWER DLSS MODE, OR CLOSE APPS THAT USE THE GPU"
+
+# Draws skipped
+"panel.advice.draws_skipped" = "NOTE: {n} DRAWS SKIPPED, THEIR SHADERS CANNOT BE CONVERTED YET"
+"panel.advice.draws_help" = "NOTHING ON YOUR SIDE. A LATER BUILD FIXES THESE"
+
+# Kept at the end: keys after a table header belong to that table, so this
+# does not prefix the business keys with _meta.
+[_meta]
+language_name = "English"

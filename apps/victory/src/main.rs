@@ -592,6 +592,12 @@ enum Console {
 }
 
 fn main() -> Result<()> {
+    // Load the interface language and install the process-wide localizer before
+    // any menu or panel text is rendered. Locale files are optional: if they
+    // cannot be read, every lookup falls back to English, so this is not fatal.
+    if let Ok(switchable) = victory_i18n::init() {
+        victory_i18n::install(Box::new(switchable));
+    }
     #[cfg(windows)]
     match_d3d12_core();
     #[cfg(windows)]
